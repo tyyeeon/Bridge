@@ -1,0 +1,32 @@
+{
+  "name": "Bridge · 이음 루에 작업 관제실",
+  "short_name": "Bridge",
+  "description": "이음(Claude)과 루에(ChatGPT)에게 한 화면에서 작업을 지시하고 결과를 모으는 작업 관제실",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#dff1f4",
+  "theme_color": "#dff1f4",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
