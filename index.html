@@ -1133,7 +1133,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     } catch (e) {
       addMessage({ room: room, role: 'claude', text: '⚠️ ' + friendly(e), error: true });
     } finally {
-      delete pending[room + '|claude']; renderTimeline();
+      delete pending[room + '|claude']; renderTimeline(true);
     }
   }
 
@@ -1145,7 +1145,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     } catch (e) {
       addMessage({ room: room, role: 'openai', text: '⚠️ ' + friendly(e), error: true });
     } finally {
-      delete pending[room + '|openai']; renderTimeline();
+      delete pending[room + '|openai']; renderTimeline(true);
     }
   }
 
