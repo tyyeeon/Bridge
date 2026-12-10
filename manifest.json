@@ -1,7 +1,7 @@
 {
-  "name": "Bridge · 이음 루에 작업 관제실",
+  "name": "Bridge · 이음 루에 나래 리유 작업 관제실",
   "short_name": "Bridge",
-  "description": "이음(Claude)과 루에(ChatGPT)에게 한 화면에서 작업을 지시하고 결과를 모으는 작업 관제실",
+  "description": "이음(Claude)·루에(ChatGPT)·나래(Muse)·리유(Pickle)에게 한 화면에서 작업을 지시하고 결과를 모으는 작업 관제실",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

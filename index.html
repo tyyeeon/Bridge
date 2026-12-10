@@ -8,14 +8,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bridge">
 <meta name="theme-color" content="#dff1f4">
-<meta name="description" content="이음(Claude)과 루에(ChatGPT)에게 한 화면에서 작업을 지시하고 결과를 모으는 작업 관제실.">
+<meta name="description" content="이음(Claude)·루에(ChatGPT)·나래(Muse)·리유(Pickle)에게 한 화면에서 작업을 지시하고 결과를 모으는 작업 관제실.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<title>Bridge · 이음 루에 작업 관제실</title>
+<title>Bridge · 이음 루에 나래 리유 작업 관제실</title>
 <script>
   try {
     var p = JSON.parse(localStorage.getItem('bridge.v1.settings') || '{}').theme || 'auto';
@@ -31,7 +31,7 @@
   --sat:env(safe-area-inset-top,0px);
   --sab:env(safe-area-inset-bottom,0px);
   --ink:#12303f; --ink-2:#274a5c; --soft:#5f8091; --faint:#87a3b2;
-  --accent:#0d98a1; --accent-deep:#0a7f8c; --claude:#6c7ee0; --openai:#2aa78a; --amber:#bd8524;
+  --accent:#0d98a1; --accent-deep:#0a7f8c; --claude:#6c7ee0; --openai:#2aa78a; --muse:#3b82f6; --riyu:#18a957; --amber:#bd8524;
   --bg:#dff1f4;
   --glass:linear-gradient(152deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.40) 46%,rgba(233,249,255,.46) 100%);
   --glass-soft:linear-gradient(152deg,rgba(255,255,255,.52),rgba(255,255,255,.26));
@@ -42,6 +42,8 @@
   --bubble-claude:linear-gradient(150deg,rgba(242,243,255,.90),rgba(225,229,255,.78));
   --bubble-openai:linear-gradient(150deg,rgba(228,250,243,.92),rgba(206,242,232,.80));
   --bubble-note:linear-gradient(150deg,rgba(255,248,228,.94),rgba(253,239,205,.80));
+  --bubble-muse:linear-gradient(150deg,rgba(237,245,255,.94),rgba(213,231,255,.84));
+  --bubble-riyu:linear-gradient(150deg,rgba(233,251,240,.94),rgba(205,241,219,.84));
   --code-bg:rgba(12,44,58,.90); --code-ink:#dff5f7;
   --scrim:rgba(16,46,60,.34);
   --chip-on:linear-gradient(150deg,rgba(255,255,255,.95),rgba(224,250,250,.86));
@@ -49,7 +51,7 @@
 html[data-mode="dark"]{
   color-scheme:dark;
   --ink:#e7f3f7; --ink-2:#cfe3ea; --soft:#9cb6c4; --faint:#7d99a8;
-  --accent:#5fd6d8; --accent-deep:#8ce7e6; --claude:#a3b0ff; --openai:#5fd3b0; --amber:#e8b562;
+  --accent:#5fd6d8; --accent-deep:#8ce7e6; --claude:#a3b0ff; --openai:#5fd3b0; --muse:#7fb0ff; --riyu:#5ee3a1; --amber:#e8b562;
   --bg:#0a1a22;
   --glass:linear-gradient(152deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.045) 46%,rgba(190,235,255,.06) 100%);
   --glass-soft:linear-gradient(152deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
@@ -60,6 +62,8 @@ html[data-mode="dark"]{
   --bubble-claude:linear-gradient(150deg,rgba(66,74,140,.50),rgba(46,54,108,.44));
   --bubble-openai:linear-gradient(150deg,rgba(24,100,86,.52),rgba(18,78,70,.44));
   --bubble-note:linear-gradient(150deg,rgba(104,82,36,.50),rgba(80,62,28,.44));
+  --bubble-muse:linear-gradient(150deg,rgba(30,70,132,.52),rgba(20,48,96,.46));
+  --bubble-riyu:linear-gradient(150deg,rgba(20,88,60,.50),rgba(12,62,42,.44));
   --code-bg:rgba(2,16,22,.78); --code-ink:#d8f3f4;
   --scrim:rgba(2,12,18,.58);
   --chip-on:linear-gradient(150deg,rgba(255,255,255,.20),rgba(120,220,225,.16));
@@ -224,22 +228,32 @@ html[data-mode="dark"] .msg .roomtag{background:rgba(255,255,255,.07)}
 .msg.claude .bubble{background:var(--bubble-claude);border-top-left-radius:6px}
 .msg.openai .bubble{background:var(--bubble-openai);border-top-left-radius:6px}
 .msg.note .bubble{background:var(--bubble-note);border-top-left-radius:6px;border-style:dashed}
+.msg.muse .bubble{background:var(--bubble-muse);border-top-left-radius:6px}
+.msg.riyu .bubble{background:var(--bubble-riyu);border-top-left-radius:6px}
 .msg.user .ava{background:linear-gradient(150deg,#d8fbf7,#a9e8ec);color:#0a6f78}
 .msg.claude .ava{background:linear-gradient(150deg,#f0f1ff,#d6dbff);color:#4a56b8}
 .msg.openai .ava{background:linear-gradient(150deg,#e3fbf4,#c2f0e2);color:#1c8065}
 .msg.note .ava{background:linear-gradient(150deg,#fff6de,#f8e6b6);color:#96701f}
+.msg.muse .ava{background:linear-gradient(150deg,#eaf2ff,#cfe0ff);color:#2255b8}
+.msg.riyu .ava{background:linear-gradient(150deg,#e6fbef,#c6f0d9);color:#157a45}
 html[data-mode="dark"] .msg.user .ava{background:linear-gradient(150deg,rgba(70,200,205,.30),rgba(30,120,130,.28));color:#b6fbf7}
 html[data-mode="dark"] .msg.claude .ava{background:linear-gradient(150deg,rgba(120,130,255,.30),rgba(70,76,160,.26));color:#d3d8ff}
 html[data-mode="dark"] .msg.openai .ava{background:linear-gradient(150deg,rgba(70,200,170,.28),rgba(28,110,92,.24));color:#baf6e4}
 html[data-mode="dark"] .msg.note .ava{background:linear-gradient(150deg,rgba(230,190,110,.26),rgba(130,100,40,.22));color:#f6dfae}
+html[data-mode="dark"] .msg.muse .ava{background:linear-gradient(150deg,rgba(90,145,255,.30),rgba(38,78,180,.26));color:#c9dcff}
+html[data-mode="dark"] .msg.riyu .ava{background:linear-gradient(150deg,rgba(80,220,150,.28),rgba(22,118,78,.24));color:#c2f7d8}
 .msg.user .name{color:#0b6b74}
 .msg.claude .name{color:#4a56b8}
 .msg.openai .name{color:#1b7f66}
 .msg.note .name{color:#8f6a1d}
+.msg.muse .name{color:#2255b8}
+.msg.riyu .name{color:#157a45}
 html[data-mode="dark"] .msg.user .name{color:#8eecea}
 html[data-mode="dark"] .msg.claude .name{color:#c2c9ff}
 html[data-mode="dark"] .msg.openai .name{color:#8fe8cd}
 html[data-mode="dark"] .msg.note .name{color:#f2d79c}
+html[data-mode="dark"] .msg.muse .name{color:#c9dcff}
+html[data-mode="dark"] .msg.riyu .name{color:#c2f7d8}
 .msg.error .bubble{background:linear-gradient(150deg,rgba(255,238,232,.92),rgba(255,222,214,.80));border-color:rgba(255,205,190,.8);color:#8a3a24}
 html[data-mode="dark"] .msg.error .bubble{background:linear-gradient(150deg,rgba(110,40,30,.45),rgba(80,28,22,.40));border-color:rgba(255,140,120,.28);color:#ffcfc2}
 .notice{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-radius:13px;font-size:12.5px;color:var(--soft);
@@ -275,6 +289,12 @@ html[data-mode="dark"] .md code{background:rgba(255,255,255,.10);border-color:rg
 .bridge-card{border-radius:16px;border:1px solid var(--line);background:var(--glass);box-shadow:var(--shadow);overflow:hidden}
 .bridge-card .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--divider);font-size:11.5px;font-weight:700;color:#1b7f66}
 html[data-mode="dark"] .bridge-card .bhead{color:#8fe8cd}
+.bridge-card.muse .bhead{color:#2255b8}
+.bridge-card.riyu .bhead{color:#14784a}
+html[data-mode="dark"] .bridge-card.muse .bhead{color:#c9dcff}
+html[data-mode="dark"] .bridge-card.riyu .bhead{color:#c2f7d8}
+.bridge-card.muse{border-color:rgba(140,178,255,.42)}
+.bridge-card.riyu{border-color:rgba(120,215,165,.42)}
 .bridge-card .bhead .mini{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--line-soft);color:var(--ink-2)}
 html[data-mode="dark"] .bridge-card .bhead .mini{background:rgba(255,255,255,.08)}
 .bridge-card pre{margin:0;padding:11px 13px;max-height:220px;overflow:auto;font:12px/1.55 'SF Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -334,10 +354,14 @@ html[data-mode="dark"] .composer{background:linear-gradient(180deg,rgba(255,255,
 .chip[data-t="openai"].on{color:#1b7f66;background:linear-gradient(150deg,rgba(232,252,245,.96),rgba(200,242,230,.88));border-color:rgba(120,215,190,.55)}
 .chip[data-t="both"].on{color:#0b6b74;background:linear-gradient(150deg,rgba(240,250,255,.96),rgba(206,244,248,.88));border-color:rgba(130,215,225,.6)}
 .chip[data-t="note"].on{color:#8f6a1d;background:linear-gradient(150deg,rgba(255,249,230,.96),rgba(250,236,200,.9));border-color:rgba(225,195,130,.6)}
+.chip[data-t="muse"].on{color:#2255b8;background:linear-gradient(150deg,rgba(240,246,255,.96),rgba(212,229,255,.88));border-color:rgba(140,178,255,.55)}
+.chip[data-t="riyu"].on{color:#14784a;background:linear-gradient(150deg,rgba(236,252,243,.96),rgba(206,242,220,.88));border-color:rgba(120,215,165,.55)}
 html[data-mode="dark"] .chip[data-t="claude"].on{color:#d3d8ff;background:linear-gradient(150deg,rgba(120,130,255,.26),rgba(70,76,160,.2));border-color:rgba(160,172,255,.4)}
 html[data-mode="dark"] .chip[data-t="openai"].on{color:#bdf7e6;background:linear-gradient(150deg,rgba(70,200,170,.24),rgba(28,110,92,.2));border-color:rgba(120,215,190,.4)}
 html[data-mode="dark"] .chip[data-t="both"].on{color:#bff5f7;background:linear-gradient(150deg,rgba(60,190,200,.24),rgba(24,110,125,.2));border-color:rgba(130,215,225,.4)}
 html[data-mode="dark"] .chip[data-t="note"].on{color:#f6dfae;background:linear-gradient(150deg,rgba(230,190,110,.24),rgba(130,100,40,.2));border-color:rgba(225,195,130,.4)}
+html[data-mode="dark"] .chip[data-t="muse"].on{color:#cddfff;background:linear-gradient(150deg,rgba(90,145,255,.26),rgba(38,78,180,.2));border-color:rgba(140,178,255,.4)}
+html[data-mode="dark"] .chip[data-t="riyu"].on{color:#c2f7d8;background:linear-gradient(150deg,rgba(80,220,150,.24),rgba(22,118,78,.2));border-color:rgba(120,215,165,.4)}
 .chip.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 14px rgba(20,90,120,.12)}
 .inputwrap{display:flex;align-items:flex-end;gap:9px;padding:8px 8px 8px 14px;border-radius:20px;
   background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
@@ -499,7 +523,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
           <path d="M2 18.6h20"/><path d="M7 15v3.4M12 12.4v6M17 15v3.4"/>
         </svg>
       </span>
-      <div><strong>Bridge</strong><small>이음 · 루에 작업 관제실</small></div>
+      <div><strong>Bridge</strong><small>이음 · 루에 · 나래 · 리유</small></div>
     </div>
     <div class="sect-head"><span>작업방</span><button class="ghost small" id="addRoom" type="button">+ 새 방</button></div>
     <nav class="rooms" id="rooms"></nav>
@@ -541,7 +565,9 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
         <div class="targets" id="targets" role="group" aria-label="받는 대상">
           <button class="chip" data-t="claude" type="button"><span class="d"></span>이음 <span class="sub">Claude</span></button>
           <button class="chip" data-t="openai" type="button"><span class="d"></span>루에 <span class="sub">ChatGPT</span></button>
-          <button class="chip" data-t="both" type="button"><span class="d"></span>함께 <span class="sub">이음+루에</span></button>
+          <button class="chip" data-t="muse" type="button"><span class="d"></span>나래 <span class="sub">Muse</span></button>
+          <button class="chip" data-t="riyu" type="button"><span class="d"></span>리유 <span class="sub">Pickle</span></button>
+          <button class="chip" data-t="both" type="button"><span class="d"></span>함께 <span class="sub">넷 모두</span></button>
           <button class="chip" data-t="note" type="button"><span class="d"></span>메모</button>
         </div>
         <div class="inputwrap">
@@ -613,6 +639,13 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       </div>
 
       <div class="group">
+        <h3><span class="d" style="background:var(--muse)"></span>나래 <span class="sub">Muse</span><span class="d" style="background:var(--riyu)"></span>리유 <span class="sub">Pickle</span></h3>
+        <div class="field" style="margin-bottom:12px">
+          <div class="help" style="margin-top:0">나래(Muse)와 리유(Pickle)는 브라우저에서 바로 부를 API 키가 없어서, 보내면 <b>프롬프트 복사 → 답변 붙여넣기 카드</b>가 떠요. 답변을 저장하면 같은 방에 나래·리유 답변으로 쌓이고, 다음 지시의 맥락에도 들어갑니다.</div>
+        </div>
+      </div>
+
+      <div class="group">
         <h3><span class="d" style="background:var(--accent)"></span>실시간 웹 검색 <span class="sub">이음 · 루에</span></h3>
         <div class="field" style="margin-bottom:12px">
           <label class="switchrow">
@@ -629,7 +662,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       <div class="group">
         <h3><span class="d" style="background:var(--accent)"></span>대화 <span class="sub">맥락 · 테마</span></h3>
         <div class="field">
-          <label for="ctxCount">이음·루에에게 함께 보낼 최근 메시지</label>
+          <label for="ctxCount">이음·루에·나래·리유에게 함께 보낼 최근 메시지</label>
           <div class="rowline">
             <input class="inp" id="ctxCount" type="number" min="0" max="40" step="1" style="max-width:120px">
             <span class="help" style="margin:0">개 (0이면 지시만 전달)</span>
@@ -729,14 +762,14 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     ctxCount: 12, sheetUrl: '', sheetKey: '', theme: 'auto', webSearch: true
   };
 
-  var SYS_CLAUDE = '당신은 규연님의 AI 작업 파트너 "이음"입니다. 같은 관제실에서 "루에"(ChatGPT)와 함께 일합니다.\n' +
+  var SYS_CLAUDE = '당신은 규연님의 AI 작업 파트너 "이음"입니다. 같은 관제실에서 "루에"(ChatGPT), "나래"(Muse), "리유"(Pickle)와 함께 일합니다.\n' +
     '- 규연님은 짧고 빠른 지시를 선호합니다. 결론을 먼저, 그다음 필요한 근거를 간결하게 정리하세요.\n' +
     '- 바로 쓸 수 있는 결과물(문구, 코드, 체크리스트, 일정안) 형태로 주세요.\n' +
     '- 코드는 마크다운 코드블록으로 감싸고, 파일명을 함께 적어 주세요.\n' +
     '- 모르는 것은 추측하지 말고 확인이 필요한 부분을 짚어 주세요.\n' +
     '- 한국어로 답하세요.';
 
-  var SYS_GPT = '당신은 규연님의 AI 제작 파트너 "루에"(ChatGPT)입니다. 같은 관제실에서 "이음"(Claude)과 함께 일합니다.\n' +
+  var SYS_GPT = '당신은 규연님의 AI 제작 파트너 "루에"(ChatGPT)입니다. 같은 관제실에서 "이음"(Claude), "나래"(Muse), "리유"(Pickle)와 함께 일합니다.\n' +
     '- 규연님은 짧고 빠른 지시를 선호합니다. 결론을 먼저, 그다음 근거를 간결하게 정리하세요.\n' +
     '- 바로 쓸 수 있는 결과물(문구, 코드, 체크리스트, 일정안) 형태로 주세요.\n' +
     '- 코드는 마크다운 코드블록으로 감싸고, 파일명을 함께 적어 주세요.\n' +
@@ -747,8 +780,17 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     user:   { name: '규연', tag: '',       ava: '규' },
     claude: { name: '이음', tag: 'Claude', ava: '이' },
     openai: { name: '루에', tag: 'ChatGPT', ava: '루' },
+    muse:   { name: '나래', tag: 'Muse',   ava: '나' },
+    riyu:   { name: '리유', tag: 'Pickle', ava: '리' },
     note:   { name: '메모', tag: '',       ava: '✎' }
   };
+
+  /* 복붙 브리지로 보내는 대상(API 키 없이 프롬프트 복사 → 답변 붙여넣기) */
+  var BRIDGE_APPS = { openai: 'ChatGPT', muse: 'Muse', riyu: 'Pickle' };
+  function targetName(t) {
+    if (t === 'both') return '이음 + 루에 + 나래 + 리유';
+    return (WHO[t] && WHO[t].name) || String(t || '');
+  }
 
   /* ---------------- state ---------------- */
   var state = loadState();
@@ -921,7 +963,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     var n = state.messages.filter(function (m) { return all || m.room === state.activeRoom; }).length;
     $('#roomSub').textContent = all
       ? '모든 방의 기록을 모아 봅니다 · ' + n + '개'
-      : (n ? n + '개 메시지 · 이음과 루에에게 바로 지시' : '이음과 루에에게 바로 지시해 보세요');
+      : (n ? n + '개 메시지 · 이음·루에·나래·리유에게 바로 지시' : '이음·루에·나래·리유에게 바로 지시해 보세요');
   }
 
   /* ---------------- render: messages ---------------- */
@@ -933,8 +975,8 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   function metaHTML(m, showRoom) {
     var w = WHO[m.role] || WHO.note;
     var toTxt = '';
-    if (m.role === 'user') {
-      toTxt = m.target === 'both' ? '→ 이음 + 루에' : m.target === 'openai' ? '→ 루에' : '→ 이음';
+    if (m.role === 'user' && m.target) {
+      toTxt = '→ ' + targetName(m.target);
     }
     return '<div class="meta">' +
       '<span class="name">' + w.name + '</span>' +
@@ -979,23 +1021,26 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
         '<button type="button" data-act="settings">설정 열기</button></div>';
     }
     if (m.role === 'bridge') {
+      var br = BRIDGE_APPS[m.bridgeRole] ? m.bridgeRole : 'openai';
+      var bw = WHO[br];
+      var bapp = BRIDGE_APPS[br];
       var saved = !!m.saved;
-      var bmeta = '<div class="meta"><span class="name">루에</span><span class="tag">ChatGPT</span>' +
+      var bmeta = '<div class="meta"><span class="name">' + bw.name + '</span><span class="tag">' + bw.tag + '</span>' +
         (showRoom ? '<span class="roomtag">' + esc(roomName(m.room)) + '</span>' : '') +
         '<span class="time">' + fmtTime(m.ts) + '</span>' +
         '<button class="copy" type="button" data-copy-bridge="' + esc(m.id) + '">복사</button></div>';
-      return '<article class="msg openai" data-id="' + esc(m.id) + '">' +
-        '<div class="ava">루</div><div class="body" style="max-width:min(100%,720px);width:100%">' + bmeta +
-        '<div class="bridge-card">' +
-          '<div class="bhead"><span>루에에게 보낼 프롬프트</span>' +
+      return '<article class="msg ' + br + '" data-id="' + esc(m.id) + '">' +
+        '<div class="ava">' + bw.ava + '</div><div class="body" style="max-width:min(100%,720px);width:100%">' + bmeta +
+        '<div class="bridge-card ' + br + '">' +
+          '<div class="bhead"><span>' + bw.name + '에게 보낼 프롬프트</span>' +
             '<button class="mini" type="button" data-copy-bridge="' + esc(m.id) + '">한 번에 복사</button></div>' +
           '<pre class="scroll">' + esc(m.prompt) + '</pre>' +
           (saved
-            ? '<div class="paste"><div class="prow"><span class="tip">답변이 같은 방에 루에 답변으로 저장됐어요.</span>' +
+            ? '<div class="paste"><div class="prow"><span class="tip">답변이 같은 방에 ' + bw.name + ' 답변으로 저장됐어요.</span>' +
               '<button class="btn" type="button" data-open="' + esc(m.id) + '">다시 붙여넣기</button></div></div>'
-            : '<div class="paste"><label for="ta-' + esc(m.id) + '">루에 답변 붙여넣기</label>' +
-              '<textarea id="ta-' + esc(m.id) + '" data-draft="' + esc(m.id) + '" placeholder="ChatGPT에서 받은 답변을 그대로 붙여넣으세요">' + esc(bridgeDraft[m.id] || '') + '</textarea>' +
-              '<div class="prow"><span class="tip">붙여넣고 저장하면 같은 방에 루에 답변으로 쌓여요.</span>' +
+            : '<div class="paste"><label for="ta-' + esc(m.id) + '">' + bw.name + ' 답변 붙여넣기</label>' +
+              '<textarea id="ta-' + esc(m.id) + '" data-draft="' + esc(m.id) + '" placeholder="' + bapp + '에서 받은 답변을 그대로 붙여넣으세요">' + esc(bridgeDraft[m.id] || '') + '</textarea>' +
+              '<div class="prow"><span class="tip">붙여넣고 저장하면 같은 방에 ' + bw.name + ' 답변으로 쌓여요.</span>' +
               '<button class="btn primary" type="button" data-save="' + esc(m.id) + '">답변 저장</button></div></div>') +
         '</div></div></article>';
     }
@@ -1026,12 +1071,12 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     return '<div class="empty">' +
       '<div class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M2.6 15.2c2.8-4.7 6.1-7 9.4-7s6.6 2.3 9.4 7"/><path d="M2 18.6h20"/><path d="M7 15v3.4M12 12.4v6M17 15v3.4"/></svg></div>' +
-      '<h2>' + (all ? '한 화면에서 둘에게 일을 시켜요' : esc(roomName(state.activeRoom)) + ' 방이 비어 있어요') + '</h2>' +
-      '<p>아래 입력창에서 받을 대상을 고르고 지시하면, 이음과 루에의 답이 이 방에 차곡차곡 쌓입니다.</p>' +
+      '<h2>' + (all ? '한 화면에서 넷에게 일을 시켜요' : esc(roomName(state.activeRoom)) + ' 방이 비어 있어요') + '</h2>' +
+      '<p>아래 입력창에서 받을 대상을 고르고 지시하면, 이음·루에·나래·리유의 답이 이 방에 차곡차곡 쌓입니다.</p>' +
       '<div class="steps">' +
-        '<div class="step"><span class="n">1</span><div><b>이음 · 루에 · 함께 중에 고르기</b><small>함께를 고르면 둘에게 같은 지시가 동시에 가요.</small></div></div>' +
+        '<div class="step"><span class="n">1</span><div><b>이음 · 루에 · 나래 · 리유 · 함께 중에 고르기</b><small>함께를 고르면 넷에게 같은 지시가 동시에 가요.</small></div></div>' +
         '<div class="step"><span class="n">2</span><div><b>지시는 짧아도 돼요</b><small>최근 대화 맥락이 함께 전달돼서 "그거 다시"도 알아들어요.</small></div></div>' +
-        '<div class="step"><span class="n">3</span><div><b>API 키가 없어도 괜찮아요</b><small>루에는 프롬프트 복사 → 답변 붙여넣기로 0원에 기록돼요.</small></div></div>' +
+        '<div class="step"><span class="n">3</span><div><b>API 키가 없어도 괜찮아요</b><small>루에·나래·리유는 프롬프트 복사 → 답변 붙여넣기로 0원에 기록돼요.</small></div></div>' +
       '</div>' +
       (settings.anthropicKey ? '' : '<button class="btn primary" type="button" data-act="settings">이음 API 키 넣기</button>') +
       '</div>';
@@ -1071,19 +1116,28 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     var ph = {
       claude: '이음에게 지시할 내용을 적어 주세요',
       openai: settings.openaiKey ? '루에에게 지시할 내용을 적어 주세요' : '루에에게 보낼 지시 (복사 카드가 떠요)',
-      both: '이음과 루에에게 함께 지시할 내용',
+      muse: '나래에게 보낼 지시 (복사 카드가 떠요)',
+      riyu: '리유에게 보낼 지시 (복사 카드가 떠요)',
+      both: '이음·루에·나래·리유에게 함께 지시할 내용',
       note: '이 방에 남길 메모'
     }[activeTarget];
     $('#input').placeholder = ph;
   }
   function renderHint() {
     var h = $('#hint'), parts = [];
+    var needClaude = activeTarget === 'claude' || activeTarget === 'both';
     if (activeTarget === 'note') {
-      parts.push('<span>메모는 기록만 남아요 · 이음·루에에게 전달되지 않아요.</span>');
+      parts.push('<span>메모는 기록만 남아요 · 이음·루에·나래·리유에게 전달되지 않아요.</span>');
+    } else if (activeTarget === 'muse' || activeTarget === 'riyu') {
+      parts.push('<span>' + targetName(activeTarget) + '에게는 <b>프롬프트 복사 카드</b>로 보내요 · 답변을 붙여넣으면 기록돼요.</span>');
     } else if (activeTarget === 'openai' && !settings.openaiKey) {
       parts.push('<span>OpenAI 키가 없어 <b>복사 카드</b>로 보내요.</span><button type="button" data-act="settings">키 넣기</button>');
-    } else if (activeTarget !== 'note' && activeTarget !== 'openai' && !settings.anthropicKey) {
+    } else if (needClaude && !settings.anthropicKey) {
       parts.push('<span>이음 API 키가 아직 없어요.</span><button type="button" data-act="settings">설정에서 넣기</button>');
+      if (activeTarget === 'both') parts.push('<span>루에·나래·리유는 복사 카드로 가요.</span>');
+    } else if (activeTarget === 'both' && !settings.openaiKey) {
+      parts.push('<span>루에는 <b>복사 카드</b>로 가요.</span>');
+      parts.push('<span>나래·리유도 복사 카드예요.</span><button type="button" data-act="settings">키 넣기</button>');
     } else {
       parts.push('<span class="only-desk">보내기 <span class="kbd">Enter</span> · 줄바꿈 <span class="kbd">Shift</span>+<span class="kbd">Enter</span></span>');
       parts.push('<span class="only-desk">맥락 <b>' + (Number(settings.ctxCount) || 0) + '개</b> 함께 전달</span>');
@@ -1137,7 +1191,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     if (!n) return '';
     var pool = state.messages.filter(function (m) {
       return m.room === state.activeRoom && m.id !== excludeId &&
-        !m.error && (m.role === 'user' || m.role === 'claude' || m.role === 'openai' || m.role === 'note') && m.text;
+        !m.error && (m.role === 'user' || m.role === 'claude' || m.role === 'openai' || m.role === 'muse' || m.role === 'riyu' || m.role === 'note') && m.text;
     }).slice(-n);
     var out = [];
     pool.forEach(function (m) {
@@ -1151,8 +1205,8 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     return s;
   }
 
-  function promptFor(targetName, text, ctx, room) {
-    var head = '[Bridge · ' + targetName + '에게 보내는 작업 지시]\n작업방: ' + roomName(room) + '\n';
+  function promptFor(toName, text, ctx, room) {
+    var head = '[Bridge · ' + toName + '에게 보내는 작업 지시]\n작업방: ' + roomName(room) + '\n';
     return head + (ctx ? '\n[최근 대화]\n' + ctx + '\n' : '') + '\n[이번 지시]\n' + text;
   }
 
@@ -1393,22 +1447,31 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     renderTimeline();
 
     var jobs = [];
-    if (target === 'claude' || target === 'both') {
+    var wantClaude = target === 'claude' || target === 'both';
+    var wantOpenai = target === 'openai' || target === 'both';
+
+    // 브리지 카드로 보낼 대상: 나래·리유는 항상, 루에는 API 키가 없을 때
+    var cards = [];
+    if (wantOpenai && !settings.openaiKey.trim()) cards.push('openai');
+    if (target === 'muse' || target === 'both') cards.push('muse');
+    if (target === 'riyu' || target === 'both') cards.push('riyu');
+
+    if (wantClaude) {
       if (!settings.anthropicKey.trim()) {
         addMessage({ room: room, role: 'notice', text: '이음 API 키가 아직 없어서 이음에게는 보내지 못했어요.' });
-        renderTimeline();
       } else {
         jobs.push(runClaude(text, ctx, room));
       }
     }
-    if (target === 'openai' || target === 'both') {
-      if (!settings.openaiKey.trim()) {
-        addMessage({ room: room, role: 'bridge', text: '', prompt: promptFor('루에', text, ctx, room), saved: false, target: 'openai' });
-        renderTimeline();
-      } else {
-        jobs.push(runOpenAI(text, ctx, room));
-      }
-    }
+    if (wantOpenai && settings.openaiKey.trim()) jobs.push(runOpenAI(text, ctx, room));
+
+    cards.forEach(function (t) {
+      addMessage({
+        room: room, role: 'bridge', text: '', bridgeRole: t, target: t,
+        prompt: promptFor(targetName(t), text, ctx, room), saved: false
+      });
+    });
+    renderTimeline();
     if (jobs.length) await Promise.allSettled(jobs);
   }
 
@@ -1435,7 +1498,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     var payload = {
       action: 'append', key: settings.sheetKey, id: m.id, ts: m.ts, room: m.room,
       roomName: roomName(m.room), role: m.role,
-      text: m.role === 'bridge' ? (m.prompt || '') : (m.text || ''), target: m.target || ''
+      text: m.role === 'bridge' ? (m.prompt || '') : (m.text || ''), target: m.target || '', bridgeRole: m.bridgeRole || ''
     };
     fetch(settings.sheetUrl.trim(), { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
@@ -1473,10 +1536,12 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
           state.rooms.push({ id: String(it.room || uid()), name: String(it.roomName || '가져온 방') });
         }
         var isBridge = it.role === 'bridge';
+        var brRole = BRIDGE_APPS[it.target] ? it.target : 'openai';
         state.messages.push({
           id: String(it.id), ts: Number(it.ts) || Date.now(), room: String(it.room || 'all'),
-          role: isBridge ? 'bridge' : (['user', 'claude', 'openai', 'note'].indexOf(it.role) >= 0 ? it.role : 'note'),
+          role: isBridge ? 'bridge' : (['user', 'claude', 'openai', 'muse', 'riyu', 'note'].indexOf(it.role) >= 0 ? it.role : 'note'),
           text: isBridge ? '' : String(it.text || ''), prompt: isBridge ? String(it.text || '') : '',
+          bridgeRole: isBridge ? brRole : '',
           target: it.target || '', fromSheet: true
         });
         byId[it.id] = true; added++;
@@ -1540,7 +1605,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       app: 'Bridge', version: 1, exportedAt: new Date().toISOString(),
       rooms: state.rooms,
       messages: state.messages.map(function (m) {
-        return { id: m.id, ts: m.ts, room: m.room, role: m.role, target: m.target || '', text: m.text || '', model: m.model || '', prompt: m.prompt || '', sources: m.sources || [] };
+        return { id: m.id, ts: m.ts, room: m.room, role: m.role, target: m.target || '', bridgeRole: m.bridgeRole || '', text: m.text || '', model: m.model || '', prompt: m.prompt || '', sources: m.sources || [] };
       })
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1558,9 +1623,9 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       if (!list.length) return;
       out.push('## ' + r.name, '');
       list.forEach(function (m) {
-        var who = m.role === 'user' ? '규연' : m.role === 'note' ? '메모' : (WHO[m.role] ? WHO[m.role].name : '루에 프롬프트');
+        var who = m.role === 'user' ? '규연' : m.role === 'note' ? '메모' : (WHO[m.role] ? WHO[m.role].name : '프롬프트');
         out.push('### ' + who + ' · ' + new Date(m.ts).toLocaleString('ko-KR'));
-        out.push('', m.text || ('(루에에게 보낸 프롬프트)\n\n' + m.prompt), '');
+        out.push('', m.text || ('(' + who + '에게 보낸 프롬프트)\n\n' + m.prompt), '');
       });
     });
     copyText(out.join('\n')).then(function (ok) {
@@ -1678,7 +1743,10 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       if (cb) {
         var bid = cb.getAttribute('data-copy-bridge');
         var bm = state.messages.filter(function (x) { return x.id === bid; })[0];
-        if (bm) copyText(bm.prompt).then(function (ok) { toast(ok ? '루에에게 보낼 프롬프트를 복사했어요. ChatGPT에 붙여넣으세요.' : '복사하지 못했어요.'); });
+        if (bm) {
+          var bnm = WHO[BRIDGE_APPS[bm.bridgeRole] ? bm.bridgeRole : 'openai'].name;
+          copyText(bm.prompt).then(function (ok) { toast(ok ? bnm + '에게 보낼 프롬프트를 복사했어요.' : '복사하지 못했어요.'); });
+        }
         return;
       }
       var sv = e.target.closest('[data-save]');
@@ -1781,15 +1849,17 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   function saveBridge(id) {
     var m = state.messages.filter(function (x) { return x.id === id; })[0];
     if (!m) return;
+    var br = BRIDGE_APPS[m.bridgeRole] ? m.bridgeRole : 'openai';
+    var who = WHO[br].name;
     var ta = document.getElementById('ta-' + id);
     var text = (ta ? ta.value : (bridgeDraft[id] || '')).trim();
-    if (!text) { toast('루에 답변을 먼저 붙여넣어 주세요.'); return; }
+    if (!text) { toast(who + ' 답변을 먼저 붙여넣어 주세요.'); return; }
     m.saved = true;
-    state.messages.push({ id: uid(), ts: Date.now(), room: m.room, role: 'openai', text: text, target: 'openai' });
+    state.messages.push({ id: uid(), ts: Date.now(), room: m.room, role: br, text: text, target: br });
     saveState(); pushSheet(state.messages[state.messages.length - 1]);
     delete bridgeDraft[id];
     renderTimeline();
-    toast('루에 답변을 같은 방에 저장했어요.');
+    toast(who + ' 답변을 같은 방에 저장했어요.');
   }
 
   /* ---------------- boot ---------------- */
