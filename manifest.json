@@ -1,7 +1,7 @@
 {
   "name": "Bridge · Luminode 수직 파이프라인 (PDCA)",
   "short_name": "Bridge",
-  "description": "이음(헤드 분석)·리유(총괄 PM)·루에(ChatGPT)·여울(Muse)이 수직계열화되어 Plan → Do → Check → Act PDCA 사이클로 보고·스택을 쌓는 작업 보고 채팅앱",
+  "description": "이음(헤드 분석)·리유(총괄 PM)·루에(ChatGPT)·미아(Muse)가 수직계열화되어 Plan → Do → Check → Act PDCA 사이클로 보고·스택을 쌓는 작업 보고 채팅앱",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
