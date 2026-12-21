@@ -8,14 +8,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bridge">
 <meta name="theme-color" content="#dff1f4">
-<meta name="description" content="이음(Claude)·루에(ChatGPT)·나래(Muse)·리유(Pickle)에게 한 화면에서 작업을 지시하고 결과를 모으는 작업 관제실.">
+<meta name="description" content="Luminode Studio 수직계열화 보고 채팅앱 — Plan(헤드 이음) → Do(워커 보고) → Check(리워드 검수) → Act(다음 스택) PDCA 파이프라인. 이음·리유·루에·여울.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<title>Bridge · 이음 루에 나래 리유 작업 관제실</title>
+<title>Bridge · Luminode 수직 파이프라인 (PDCA)</title>
 <script>
   try {
     var p = JSON.parse(localStorage.getItem('bridge.v1.settings') || '{}').theme || 'auto';
@@ -159,15 +159,16 @@ html[data-mode="dark"] .room .mono{color:#9df0ee;background:linear-gradient(155d
 .room:hover .more,.room.on .more{opacity:1}
 .room .more:hover{background:rgba(255,255,255,.5);color:var(--ink)}
 html[data-mode="dark"] .room .more:hover{background:rgba(255,255,255,.1)}
-.side-foot{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--divider)}
-.sync{display:flex;align-items:center;gap:7px;padding:6px 9px;font-size:11px;color:var(--soft);border-radius:10px}
+.side-foot{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--divider)}
+.sync{display:flex;align-items:center;gap:7px;padding:5px 9px;font-size:11px;color:var(--soft);border-radius:10px}
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:0 0 auto}
 .sync.ok i{background:var(--openai);box-shadow:0 0 0 3px rgba(42,167,138,.16)}
 .sync.err i{background:#d2694f;box-shadow:0 0 0 3px rgba(210,105,79,.16)}
-.side-btn{display:flex;align-items:center;gap:9px;padding:10px 10px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--ink-2);text-align:left}
+.side-btn{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;font-size:13px;font-weight:600;color:var(--ink-2);text-align:left}
 .side-btn:hover{background:rgba(255,255,255,.34)}
 html[data-mode="dark"] .side-btn:hover{background:rgba(255,255,255,.07)}
-.side-btn svg{width:17px;height:17px;opacity:.8}
+.side-btn svg{width:17px;height:17px;opacity:.8;flex:0 0 auto}
+.side-btn .sb-mini{margin-left:auto;font-size:9.5px;font-weight:600;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:88px}
 
 /* ============ stage ============ */
 .stage{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -190,9 +191,64 @@ html[data-mode="dark"] .icon-btn:hover{background:rgba(255,255,255,.08)}
 .icon-btn svg{width:19px;height:19px}
 .only-mobile{display:none}
 
+/* ============ scoreboard & PDCA ============ */
+.scoreboard{flex:0 0 auto;padding:5px 18px;border-bottom:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.05))}
+.sb-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px}
+.sb-in::-webkit-scrollbar{display:none}
+.sb-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 5px;border-radius:999px;background:var(--glass-soft);border:1px solid var(--line-soft);white-space:nowrap;flex:0 0 auto}
+.sb-chip:hover{background:rgba(255,255,255,.5);filter:brightness(1.02)}
+html[data-mode="dark"] .sb-chip:hover{background:rgba(255,255,255,.1)}
+.sb-name{font-size:11px;font-weight:700;color:var(--ink-2)}
+.sb-score{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.sb-ava,.t-ava{width:24px;height:24px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:-.02em;border:1px solid rgba(255,255,255,.7)}
+.sb-ava{width:21px;height:21px;font-size:10px;border-radius:7px}
+.sb-ava.ava-claude,.t-ava.ava-claude{background:linear-gradient(150deg,#f0f1ff,#d6dbff);color:#4a56b8}
+.sb-ava.ava-openai,.t-ava.ava-openai{background:linear-gradient(150deg,#e3fbf4,#c2f0e2);color:#1c8065}
+.sb-ava.ava-muse,.t-ava.ava-muse{background:linear-gradient(150deg,#eaf2ff,#cfe0ff);color:#2255b8}
+.sb-ava.ava-riyu,.t-ava.ava-riyu{background:linear-gradient(150deg,#e6fbef,#c6f0d9);color:#157a45}
+html[data-mode="dark"] .sb-ava,.t-ava{border-color:rgba(255,255,255,.14)}
+html[data-mode="dark"] .sb-ava.ava-claude,html[data-mode="dark"] .t-ava.ava-claude{background:linear-gradient(150deg,rgba(120,130,255,.30),rgba(70,76,160,.26));color:#d3d8ff}
+html[data-mode="dark"] .sb-ava.ava-openai,html[data-mode="dark"] .t-ava.ava-openai{background:linear-gradient(150deg,rgba(70,200,170,.28),rgba(28,110,92,.24));color:#baf6e4}
+html[data-mode="dark"] .sb-ava.ava-muse,html[data-mode="dark"] .t-ava.ava-muse{background:linear-gradient(150deg,rgba(90,145,255,.30),rgba(38,78,180,.26));color:#c9dcff}
+html[data-mode="dark"] .sb-ava.ava-riyu,html[data-mode="dark"] .t-ava.ava-riyu{background:linear-gradient(150deg,rgba(80,220,150,.28),rgba(22,118,78,.24));color:#c2f7d8}
+.sb-grade,.rw-grade{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:999px;line-height:1.2}
+.g-sp{background:#ffe9a8;color:#8a5a00}
+.g-s{background:#ffe9c7;color:#a25b00}
+.g-a{background:#d9f7ee;color:#0f7a5c}
+.g-b{background:#dff1ff;color:#1a6a99}
+.g-c{background:#eef0f3;color:#5b6770}
+.g-d{background:#ffe1da;color:#a33d25}
+html[data-mode="dark"] .g-sp{background:rgba(255,210,100,.24);color:#ffe3a3}
+html[data-mode="dark"] .g-s{background:rgba(255,190,110,.22);color:#ffd9a8}
+html[data-mode="dark"] .g-a{background:rgba(80,220,170,.22);color:#a9f5d6}
+html[data-mode="dark"] .g-b{background:rgba(110,190,255,.22);color:#bfe3ff}
+html[data-mode="dark"] .g-c{background:rgba(200,210,220,.18);color:#cfd8de}
+html[data-mode="dark"] .g-d{background:rgba(255,140,120,.24);color:#ffc2b5}
+
+.pdca{flex:0 0 auto;padding:5px 18px 6px;border-bottom:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03))}
+.pdca-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pdca-steps{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.pdca-steps::-webkit-scrollbar{display:none}
+.pd-step{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(255,255,255,.30);color:var(--soft);white-space:nowrap;flex:0 0 auto}
+html[data-mode="dark"] .pd-step{background:rgba(255,255,255,.05)}
+.pd-k{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;background:rgba(120,140,150,.20);color:var(--soft)}
+.pd-t{display:inline-flex;align-items:baseline}
+.pd-t b{font-size:10.5px;font-weight:800}
+.pd-t small{font-size:9px;color:var(--faint);margin-left:3px}
+.pd-step.done{border-color:rgba(42,167,138,.35);color:#157a63}
+.pd-step.done .pd-k{background:linear-gradient(150deg,#7adcd8,#17959f);color:#fff}
+.pd-step.active{border-color:rgba(30,170,180,.55);background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(214,248,248,.75));color:#0b6b74;box-shadow:0 4px 12px rgba(20,120,135,.12)}
+html[data-mode="dark"] .pd-step.active{background:linear-gradient(150deg,rgba(60,190,200,.28),rgba(24,110,125,.22));color:#bff5f7}
+.pd-step.active .pd-k{background:linear-gradient(150deg,#6fd8d2,#128a95);color:#fff}
+.pd-step.active .pd-t small{color:inherit;opacity:.78}
+.pd-line{width:14px;height:2px;border-radius:2px;background:var(--divider);flex:0 0 auto}
+.pd-line.done{background:linear-gradient(90deg,#7adcd8,#17959f)}
+.pd-now{font-size:10.5px;color:var(--soft);white-space:nowrap}
+.pd-now b{color:var(--ink-2);font-weight:800}
+
 /* ============ timeline ============ */
 .timeline{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
-.tl-inner{max-width:880px;margin:0 auto;padding:22px 20px 18px;display:flex;flex-direction:column;gap:16px}
+.tl-inner{max-width:880px;margin:0 auto;padding:18px 20px 18px;display:flex;flex-direction:column;gap:15px}
 .daysep{display:flex;align-items:center;gap:12px;margin:6px 0 2px}
 .daysep::before,.daysep::after{content:'';flex:1 1 auto;height:1px;background:var(--divider)}
 .daysep span{font-size:11px;font-weight:600;color:var(--soft);letter-spacing:.02em;white-space:nowrap}
@@ -204,7 +260,7 @@ html[data-mode="dark"] .icon-btn:hover{background:rgba(255,255,255,.08)}
 }
 html[data-mode="dark"] .msg .ava{border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 14px rgba(0,0,0,.28)}
 .msg .body{min-width:0;max-width:min(100%,700px);display:flex;flex-direction:column;gap:5px}
-.msg .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 2px}
+.msg .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 2px}
 .msg .name{font-size:12.5px;font-weight:700;letter-spacing:-.01em}
 .msg .tag{font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:999px;border:1px solid var(--line-soft);color:var(--soft);background:rgba(255,255,255,.32)}
 html[data-mode="dark"] .msg .tag{background:rgba(255,255,255,.06)}
@@ -215,6 +271,23 @@ html[data-mode="dark"] .msg .tag{background:rgba(255,255,255,.06)}
 html[data-mode="dark"] .msg .copy:hover{background:rgba(255,255,255,.08)}
 .msg .roomtag{font-size:10px;font-weight:600;color:var(--soft);padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.38);border:1px solid var(--line-soft)}
 html[data-mode="dark"] .msg .roomtag{background:rgba(255,255,255,.07)}
+.stg{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;letter-spacing:.01em;padding:2px 7px 2px 3px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.stg small{font-size:8.5px;font-weight:700;opacity:.72;margin-left:1px}
+.stg .pd{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;font-size:8.5px;font-weight:900;color:#fff;background:#7b919c}
+.stg .pd.p-P{background:linear-gradient(150deg,#7c8ff0,#5462c8)}
+.stg .pd.p-D{background:linear-gradient(150deg,#43c59a,#17936f)}
+.stg .pd.p-C{background:linear-gradient(150deg,#f0b45a,#c7831f)}
+.stg .pd.p-A{background:linear-gradient(150deg,#3bb7c4,#0e8794)}
+.st-order{background:rgba(110,225,230,.22);color:#0b6b74;border-color:rgba(40,170,180,.30)}
+.st-breakdown{background:rgba(108,126,224,.18);color:#4a56b8;border-color:rgba(108,126,224,.35)}
+.st-report{background:rgba(42,167,138,.16);color:#1b7f66;border-color:rgba(42,167,138,.30)}
+.st-stack{background:rgba(189,133,36,.18);color:#8a5f14;border-color:rgba(189,133,36,.32)}
+.st-pm{background:rgba(24,169,87,.16);color:#157a45;border-color:rgba(24,169,87,.30)}
+html[data-mode="dark"] .st-order{color:#a9f4f2;border-color:rgba(120,220,225,.26)}
+html[data-mode="dark"] .st-breakdown{color:#c2c9ff;border-color:rgba(160,172,255,.3)}
+html[data-mode="dark"] .st-report{color:#8fe8cd;border-color:rgba(120,215,190,.26)}
+html[data-mode="dark"] .st-stack{color:#f2d79c;border-color:rgba(225,195,130,.3)}
+html[data-mode="dark"] .st-pm{color:#c2f7d8;border-color:rgba(120,215,165,.3)}
 .bubble{
   position:relative;padding:11px 14px;border-radius:16px;border:1px solid var(--line);
   background:var(--glass);box-shadow:var(--shadow);
@@ -291,12 +364,16 @@ html[data-mode="dark"] .md code{background:rgba(255,255,255,.10);border-color:rg
 html[data-mode="dark"] .bridge-card .bhead{color:#8fe8cd}
 .bridge-card.muse .bhead{color:#2255b8}
 .bridge-card.riyu .bhead{color:#14784a}
+.bridge-card.claude .bhead{color:#4a56b8}
 html[data-mode="dark"] .bridge-card.muse .bhead{color:#c9dcff}
 html[data-mode="dark"] .bridge-card.riyu .bhead{color:#c2f7d8}
+html[data-mode="dark"] .bridge-card.claude .bhead{color:#c2c9ff}
 .bridge-card.muse{border-color:rgba(140,178,255,.42)}
 .bridge-card.riyu{border-color:rgba(120,215,165,.42)}
+.bridge-card.claude{border-color:rgba(160,172,255,.42)}
 .bridge-card .bhead .mini{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--line-soft);color:var(--ink-2)}
 html[data-mode="dark"] .bridge-card .bhead .mini{background:rgba(255,255,255,.08)}
+.bridge-card .btip{font-size:10px;color:var(--faint);padding:6px 12px 6px;border-bottom:1px dashed var(--divider)}
 .bridge-card pre{margin:0;padding:11px 13px;max-height:220px;overflow:auto;font:12px/1.55 'SF Mono',ui-monospace,Menlo,Consolas,monospace;
   color:var(--ink-2);background:rgba(255,255,255,.34);white-space:pre-wrap;overflow-wrap:anywhere;
   -webkit-mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.18));mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.18))}
@@ -319,20 +396,87 @@ html[data-mode="dark"] .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 .btn.ghost{background:transparent}
 .btn.danger{color:#b0462c;border-color:rgba(200,90,60,.3);background:rgba(255,240,236,.6)}
 html[data-mode="dark"] .btn.danger{color:#ffb3a0;background:rgba(120,40,30,.3);border-color:rgba(255,120,100,.25)}
+.btn:disabled{opacity:.5}
+
+/* stack card */
+.stack-card{border-radius:16px;border:1px solid var(--line);background:var(--glass);box-shadow:var(--shadow);overflow:hidden;margin-top:2px;max-width:min(100%,720px)}
+.sc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--divider);font-size:11.5px;font-weight:700;color:var(--ink-2);flex-wrap:wrap}
+.sc-title small{font-size:9.5px;color:var(--faint);margin-left:3px;font-weight:700}
+.sc-sum{font-size:10.5px;font-weight:600;color:var(--soft)}
+.sc-empty{padding:12px;font-size:12px;color:var(--soft)}
+.tasks{display:flex;flex-direction:column}
+.task{display:flex;gap:9px;padding:10px 12px;border-bottom:1px solid var(--divider)}
+.task:last-child{border-bottom:0}
+.t-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.t-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t-title{font-size:13px;font-weight:700;letter-spacing:-.01em}
+.t-who{font-size:10px;color:var(--faint)}
+.t-stat{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(255,255,255,.4);color:var(--soft);white-space:nowrap}
+.t-stat.ts-run{color:#0b7f8b;background:rgba(110,225,230,.22);border-color:rgba(40,170,180,.3)}
+.t-stat.ts-wait,.t-stat.ts-queued{color:#8a5f14;background:rgba(240,200,120,.25);border-color:rgba(189,133,36,.3)}
+.t-stat.ts-rep{color:#a1670e;background:rgba(240,190,120,.25);border-color:rgba(200,140,40,.35)}
+.t-stat.ts-rev{color:#157a63;background:rgba(42,167,138,.16);border-color:rgba(42,167,138,.3)}
+.t-stat.ts-fail{color:#a33d25;background:rgba(255,225,218,.6);border-color:rgba(200,90,60,.3)}
+html[data-mode="dark"] .t-stat{background:rgba(255,255,255,.07)}
+.t-detail{font-size:12px;color:var(--ink-2);line-height:1.5}
+.t-crit{font-size:11px;color:var(--soft);line-height:1.45;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.t-crit b{font-size:10px;font-weight:800;color:var(--faint);letter-spacing:.02em}
+.t-crit span{padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.45);border:1px solid var(--line-soft);color:var(--ink-2)}
+html[data-mode="dark"] .t-crit span{background:rgba(255,255,255,.07)}
+.t-err{font-size:11.5px;color:#a33d25}
+.t-actions,.sc-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sc-foot{padding:9px 12px;border-top:1px solid var(--divider);justify-content:flex-end}
+.t-btn{font-size:11px;font-weight:700;padding:5px 9px;border-radius:9px;border:1px solid var(--line-soft);background:rgba(255,255,255,.5);color:var(--ink-2)}
+html[data-mode="dark"] .t-btn{background:rgba(255,255,255,.07)}
+.t-btn.primary{background:linear-gradient(150deg,#6fd8d2,#199aa4 55%,#0e8794);color:#fff;border-color:rgba(255,255,255,.5)}
+.t-btn:disabled{opacity:.5}
+
+/* eval / review bar */
+.evalbar{margin-top:2px;padding:8px 10px 9px;border-radius:13px;border:1px dashed var(--line-soft);background:rgba(255,255,255,.30);display:flex;flex-direction:column;gap:6px;max-width:100%}
+html[data-mode="dark"] .evalbar{background:rgba(255,255,255,.045)}
+.ev-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ev-title{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--soft);display:inline-flex;align-items:center;gap:5px}
+.ev-title small{font-size:9px;color:var(--faint);font-weight:700}
+.ev-crit{font-size:10.5px;color:var(--ink-2);line-height:1.45;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ev-crit b{font-size:9.5px;font-weight:800;color:var(--faint);letter-spacing:.02em}
+.ev-crit span{padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--line-soft)}
+html[data-mode="dark"] .ev-crit span{background:rgba(255,255,255,.07)}
+.ev-who{font-size:10px;color:var(--faint);margin-left:auto}
+.ev-custom{font-size:10px;font-weight:700;color:var(--accent-deep);padding:3px 8px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(255,255,255,.45)}
+html[data-mode="dark"] .ev-custom{background:rgba(255,255,255,.07)}
+.ev-btns{display:flex;gap:5px;flex-wrap:wrap}
+.ev-btn{font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(255,255,255,.55);color:var(--ink-2);white-space:nowrap}
+.ev-btn.pos{border-color:rgba(42,167,138,.35);color:#157a63}
+.ev-btn.neg{border-color:rgba(210,105,79,.35);color:#a3452c}
+.ev-btn:hover{filter:brightness(1.04)}
+html[data-mode="dark"] .ev-btn{background:rgba(255,255,255,.07)}
+html[data-mode="dark"] .ev-btn.pos{color:#8fe8cd}
+html[data-mode="dark"] .ev-btn.neg{color:#ffb3a0}
+.ev-chips{display:flex;gap:4px;flex-wrap:wrap}
+.ev-chip{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.ev-chip.pos{background:rgba(42,167,138,.16);color:#157a63;border-color:rgba(42,167,138,.3)}
+.ev-chip.neg{background:rgba(210,105,79,.14);color:#a3452c;border-color:rgba(210,105,79,.3)}
+html[data-mode="dark"] .ev-chip.pos{color:#8fe8cd}
+html[data-mode="dark"] .ev-chip.neg{color:#ffb3a0}
+.nextbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:3px}
 
 /* empty / welcome */
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:8vh 10px 4vh}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:5vh 10px 4vh}
 .empty .orb{width:74px;height:74px;border-radius:26px;display:grid;place-items:center;color:#0b7f8b;
   background:linear-gradient(152deg,rgba(255,255,255,.92),rgba(196,242,246,.66));border:1px solid rgba(255,255,255,.9);
   box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(20,110,130,.18)}
 .empty .orb svg{width:38px;height:38px}
 html[data-mode="dark"] .empty .orb{color:#8ff0ef;background:linear-gradient(152deg,rgba(255,255,255,.14),rgba(80,210,215,.12));border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 34px rgba(0,0,0,.3)}
 .empty h2{font-size:20px;letter-spacing:-.03em;font-weight:700}
-.empty p{font-size:13px;color:var(--soft);max-width:420px;line-height:1.65}
-.empty .steps{display:grid;gap:8px;width:100%;max-width:430px;margin-top:2px;text-align:left}
+.empty p{font-size:13px;color:var(--soft);max-width:460px;line-height:1.65}
+.empty .steps{display:grid;gap:8px;width:100%;max-width:470px;margin-top:2px;text-align:left}
 .step{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:var(--glass-soft);border:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-2)}
 .step b{font-weight:700}
-.step .n{width:20px;height:20px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(150deg,#59cfd0,#0f8f9b)}
+.step .n{width:22px;height:22px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(150deg,#59cfd0,#0f8f9b)}
+.step .n.p-P{background:linear-gradient(150deg,#7c8ff0,#5462c8)}
+.step .n.p-D{background:linear-gradient(150deg,#43c59a,#17936f)}
+.step .n.p-C{background:linear-gradient(150deg,#f0b45a,#c7831f)}
+.step .n.p-A{background:linear-gradient(150deg,#3bb7c4,#0e8794)}
 .step small{display:block;color:var(--soft);font-size:11px;margin-top:2px}
 
 /* ============ composer ============ */
@@ -350,12 +494,14 @@ html[data-mode="dark"] .composer{background:linear-gradient(180deg,rgba(255,255,
 }
 .chip .sub{font-size:9px;font-weight:700;letter-spacing:.03em;opacity:.7}
 .chip .d{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.chip[data-t="order"].on{color:#0b6b74;background:linear-gradient(150deg,rgba(235,252,255,.97),rgba(196,240,246,.9));border-color:rgba(80,190,205,.6)}
 .chip[data-t="claude"].on{color:#4a56b8;background:linear-gradient(150deg,rgba(244,245,255,.96),rgba(220,225,255,.88));border-color:rgba(160,172,255,.55)}
 .chip[data-t="openai"].on{color:#1b7f66;background:linear-gradient(150deg,rgba(232,252,245,.96),rgba(200,242,230,.88));border-color:rgba(120,215,190,.55)}
 .chip[data-t="both"].on{color:#0b6b74;background:linear-gradient(150deg,rgba(240,250,255,.96),rgba(206,244,248,.88));border-color:rgba(130,215,225,.6)}
 .chip[data-t="note"].on{color:#8f6a1d;background:linear-gradient(150deg,rgba(255,249,230,.96),rgba(250,236,200,.9));border-color:rgba(225,195,130,.6)}
 .chip[data-t="muse"].on{color:#2255b8;background:linear-gradient(150deg,rgba(240,246,255,.96),rgba(212,229,255,.88));border-color:rgba(140,178,255,.55)}
 .chip[data-t="riyu"].on{color:#14784a;background:linear-gradient(150deg,rgba(236,252,243,.96),rgba(206,242,220,.88));border-color:rgba(120,215,165,.55)}
+html[data-mode="dark"] .chip[data-t="order"].on{color:#bff5f7;background:linear-gradient(150deg,rgba(60,190,200,.26),rgba(24,110,125,.22));border-color:rgba(110,215,225,.45)}
 html[data-mode="dark"] .chip[data-t="claude"].on{color:#d3d8ff;background:linear-gradient(150deg,rgba(120,130,255,.26),rgba(70,76,160,.2));border-color:rgba(160,172,255,.4)}
 html[data-mode="dark"] .chip[data-t="openai"].on{color:#bdf7e6;background:linear-gradient(150deg,rgba(70,200,170,.24),rgba(28,110,92,.2));border-color:rgba(120,215,190,.4)}
 html[data-mode="dark"] .chip[data-t="both"].on{color:#bff5f7;background:linear-gradient(150deg,rgba(60,190,200,.24),rgba(24,110,125,.2));border-color:rgba(130,215,225,.4)}
@@ -467,6 +613,38 @@ html[data-mode="dark"] .sources{background:rgba(255,255,255,.045)}
 .sources a:hover{text-decoration:underline}
 html[data-mode="dark"] .sources a{color:#8fe8e6}
 
+/* reward dialog */
+#rewardDlg{width:min(620px,calc(100vw - 28px))}
+.rw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.rw-card{padding:11px 12px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(255,255,255,.4);display:flex;flex-direction:column;gap:4px}
+html[data-mode="dark"] .rw-card{background:rgba(255,255,255,.05)}
+.rw-top{display:flex;align-items:center;gap:8px}
+.rw-top b{font-size:12.5px}
+.rw-top .tag{font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;border:1px solid var(--line-soft);color:var(--soft)}
+.rw-top small{display:block;font-size:9.5px;color:var(--faint)}
+.rw-top>div{flex:1 1 auto;min-width:0}
+.rw-grade{margin-left:auto}
+.rw-score{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.rw-score span{font-size:11px;font-weight:600;color:var(--soft);margin-left:2px}
+.rw-sub{font-size:10.5px;color:var(--soft)}
+.rw-recent{display:flex;gap:3px;flex-wrap:wrap;min-height:16px}
+.rw-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:12px;color:var(--ink-2)}
+.rw-logs{display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto;padding:8px 10px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.28)}
+html[data-mode="dark"] .rw-logs{background:rgba(255,255,255,.04)}
+.rw-log{display:flex;align-items:center;gap:6px;font-size:11px;flex-wrap:wrap}
+.rw-log b{font-size:11px}
+.rw-log .time{color:var(--faint);font-variant-numeric:tabular-nums}
+.rw-note{color:var(--soft);font-size:10.5px}
+.rw-none{font-size:10.5px;color:var(--faint)}
+.rw-tip{font-size:10px;color:var(--faint);line-height:1.5;margin-top:10px}
+
+/* context dialog */
+#ctxDlg{width:min(640px,calc(100vw - 28px))}
+.ctx-status{font-size:11px;color:var(--soft);padding:8px 10px;border-radius:11px;border:1px dashed var(--line-soft);background:rgba(255,255,255,.3);margin-bottom:10px;line-height:1.5}
+html[data-mode="dark"] .ctx-status{background:rgba(255,255,255,.04)}
+.ctx-status b{color:var(--ink-2)}
+.ctx-area{min-height:280px;max-height:44dvh;resize:vertical;font:12px/1.6 'SF Mono',ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto}
+
 /* toast */
 .toast{position:fixed;left:50%;top:calc(76px + var(--sat));transform:translate(-50%,-10px);z-index:80;
   padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(12,58,70,.92);
@@ -486,7 +664,13 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   .only-mobile{display:grid}
   .topbar{padding-left:12px;padding-right:12px;gap:6px}
   .top-actions #settingsBtn{display:none}
-  .tl-inner{padding:16px 13px 12px;gap:14px}
+  .scoreboard{padding:5px 12px}
+  .sb-name{display:none}
+  .pdca{padding:5px 12px 6px}
+  .pd-t small{display:none}
+  .pd-now{display:none}
+  .side-btn .sb-mini{display:none}
+  .tl-inner{padding:14px 13px 12px;gap:13px}
   .msg{gap:9px}
   .msg .ava{width:30px;height:30px;border-radius:10px;font-size:12px}
   .msg .body{max-width:calc(100% - 40px)}
@@ -497,12 +681,15 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   .chip{padding:6px 8px;font-size:11.5px;gap:5px}
   .targets{gap:5px}
   .only-desk{display:none}
-  .empty{padding-top:6vh}
+  .empty{padding-top:4vh}
   .empty h2{font-size:18px}
   dialog{width:calc(100vw - 20px);max-height:90dvh}
   .dlg-body{padding:14px 15px 6px}
   .dlg-head{padding:14px 16px 10px}
   .dlg-foot{padding:10px 16px 14px}
+  .rw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rw-score{font-size:21px}
+  .stack-card{max-width:100%}
 }
 @media (min-width:901px){
   .only-mobile{display:none!important}
@@ -523,12 +710,20 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
           <path d="M2 18.6h20"/><path d="M7 15v3.4M12 12.4v6M17 15v3.4"/>
         </svg>
       </span>
-      <div><strong>Bridge</strong><small>이음 · 루에 · 나래 · 리유</small></div>
+      <div><strong>Bridge</strong><small>이음 · 리유 · 루에 · 여울 · PDCA</small></div>
     </div>
     <div class="sect-head"><span>작업방</span><button class="ghost small" id="addRoom" type="button">+ 새 방</button></div>
     <nav class="rooms" id="rooms"></nav>
     <div class="side-foot">
       <div class="sync" id="syncPill"><i></i><span>시트 연결 안 함 · 이 기기에만 저장</span></div>
+      <button class="side-btn" id="openCtx" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        공유 맥락 · CONTEXT.md <span class="sb-mini" id="ctxMini"></span>
+      </button>
+      <button class="side-btn" id="openRewards" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg>
+        리워드 스코어보드
+      </button>
       <button class="side-btn" id="openSettings" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.06-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.62.79 1.03 1.45 1.03H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1.03z"/></svg>
         설정
@@ -545,9 +740,12 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       </button>
       <div class="room-head">
         <h1 id="roomTitle">전체 관제실</h1>
-        <p id="roomSub">모든 방의 기록을 모아 봅니다</p>
+        <p id="roomSub">수직 파이프라인 보고 피드</p>
       </div>
       <div class="top-actions">
+        <button class="icon-btn" id="ctxBtn" type="button" aria-label="공유 맥락 CONTEXT.md" title="공유 맥락 CONTEXT.md">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        </button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="테마 바꾸기" title="밝게 / 어둡게">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3z"/></svg>
         </button>
@@ -558,20 +756,28 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       </div>
     </header>
 
+    <div class="scoreboard" aria-label="리워드 스코어보드">
+      <div class="sb-in" id="scoreboard" role="group"></div>
+    </div>
+    <div class="pdca" aria-label="PDCA 진행 단계">
+      <div class="pdca-in" id="pdcaBar" role="status" aria-live="polite"></div>
+    </div>
+
     <section class="timeline scroll" id="timeline" aria-live="polite"></section>
 
     <footer class="composer">
       <div class="inner">
         <div class="targets" id="targets" role="group" aria-label="받는 대상">
+          <button class="chip" data-t="order" type="button"><span class="d"></span>지시 <span class="sub">P · 헤드 분석</span></button>
           <button class="chip" data-t="claude" type="button"><span class="d"></span>이음 <span class="sub">Claude</span></button>
           <button class="chip" data-t="openai" type="button"><span class="d"></span>루에 <span class="sub">ChatGPT</span></button>
-          <button class="chip" data-t="muse" type="button"><span class="d"></span>나래 <span class="sub">Muse</span></button>
+          <button class="chip" data-t="muse" type="button"><span class="d"></span>여울 <span class="sub">Muse</span></button>
           <button class="chip" data-t="riyu" type="button"><span class="d"></span>리유 <span class="sub">Pickle</span></button>
           <button class="chip" data-t="both" type="button"><span class="d"></span>함께 <span class="sub">넷 모두</span></button>
           <button class="chip" data-t="note" type="button"><span class="d"></span>메모</button>
         </div>
         <div class="inputwrap">
-          <textarea id="input" rows="1" placeholder="이음에게 지시할 내용을 적어 주세요" aria-label="메시지"></textarea>
+          <textarea id="input" rows="1" placeholder="지시할 내용을 적어 주세요 (헤드 이음이 분석 → 태스크 자동 분배)" aria-label="메시지"></textarea>
           <button class="send" id="send" type="button" aria-label="보내기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
           </button>
@@ -592,14 +798,14 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     </div>
     <div class="dlg-body scroll">
       <div class="group" style="--d:var(--claude)">
-        <h3><span class="d" style="background:var(--claude)"></span>이음 <span class="sub">Claude API</span></h3>
+        <h3><span class="d" style="background:var(--claude)"></span>이음 <span class="sub">Claude API · 헤드 분석 / 제작·편집</span></h3>
         <div class="field">
           <label for="antKey">Anthropic API 키</label>
           <div class="inprow">
             <input class="inp" id="antKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
             <button class="mini-btn" id="antEye" type="button">보기</button>
           </div>
-          <div class="help">console.anthropic.com → API Keys에서 발급. 입력한 키로 브라우저가 Anthropic과 직접 통신해요(사용한 만큼만 과금).</div>
+          <div class="help">console.anthropic.com → API Keys에서 발급. 입력한 키로 브라우저가 Anthropic과 직접 통신해요(사용한 만큼만 과금). 헤드 분석(P Plan)과 자동 워커 실행에 쓰여요.</div>
         </div>
         <div class="field">
           <label for="claudeModel">모델</label>
@@ -616,14 +822,14 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       </div>
 
       <div class="group">
-        <h3><span class="d" style="background:var(--openai)"></span>루에 <span class="sub">ChatGPT API · 선택</span></h3>
+        <h3><span class="d" style="background:var(--openai)"></span>루에 <span class="sub">ChatGPT API · 이미지/프롬프트</span></h3>
         <div class="field">
           <label for="oaiKey">OpenAI API 키 <span class="sub" style="color:var(--faint);font-weight:600">(없어도 돼요)</span></label>
           <div class="inprow">
             <input class="inp" id="oaiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-proj-...">
             <button class="mini-btn" id="oaiEye" type="button">보기</button>
           </div>
-          <div class="help">비워 두면 루에에게 보낼 때 <b>프롬프트 복사 + 답변 붙여넣기 카드</b>가 떠요. 추가 과금 없이 같은 방에 기록됩니다.</div>
+          <div class="help">비워 두면 루에 태스크는 <b>프롬프트 복사 + 보고 붙여넣기 카드</b>로 가요. 추가 과금 없이 같은 방에 기록됩니다.</div>
         </div>
         <div class="field">
           <label for="openaiModel">모델</label>
@@ -639,9 +845,9 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       </div>
 
       <div class="group">
-        <h3><span class="d" style="background:var(--muse)"></span>나래 <span class="sub">Muse</span><span class="d" style="background:var(--riyu)"></span>리유 <span class="sub">Pickle</span></h3>
+        <h3><span class="d" style="background:var(--muse)"></span>여울 <span class="sub">Muse · SNS/트렌드</span><span class="d" style="background:var(--riyu)"></span>리유 <span class="sub">Pickle · 총괄 PM/실행</span></h3>
         <div class="field" style="margin-bottom:12px">
-          <div class="help" style="margin-top:0">나래(Muse)와 리유(Pickle)는 브라우저에서 바로 부를 API 키가 없어서, 보내면 <b>프롬프트 복사 → 답변 붙여넣기 카드</b>가 떠요. 답변을 저장하면 같은 방에 나래·리유 답변으로 쌓이고, 다음 지시의 맥락에도 들어갑니다.</div>
+          <div class="help" style="margin-top:0">여울(Muse)와 리유(Pickle)는 브라우저에서 바로 부를 API 키가 없어서, 보내면 <b>프롬프트 복사 → 보고 붙여넣기 카드</b>가 떠요. 답변을 저장하면 같은 방에 여울·리유 보고로 쌓이고, 다음 스택의 맥락에도 들어갑니다.</div>
         </div>
       </div>
 
@@ -651,7 +857,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
           <label class="switchrow">
             <span class="sw-txt">
               <b>실시간 웹 검색</b>
-              <span class="help">최신 뉴스·가격·일정처럼 바뀌는 정보를 물으면 둘이 웹을 찾아보고 답 아래에 출처 링크를 붙여요. 검색한 만큼 API 요금이 조금 더 나올 수 있어요.</span>
+              <span class="help">최신 뉴스·가격·일정처럼 바뀌는 정보를 물으면 둘이 웹을 찾아보고 답 아래에 출처 링크를 붙여요. 검색한 만큼 API 요금이 조금 더 나올 수 있어요. (헤드 분석 태스크 JSON은 검색 없이 호출해요)</span>
             </span>
             <input type="checkbox" id="webSearch">
             <span class="sw-ui" aria-hidden="true"></span>
@@ -660,9 +866,20 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       </div>
 
       <div class="group">
+        <h3><span class="d" style="background:var(--accent)"></span>공유 맥락 <span class="sub">CONTEXT.md · PDCA Act</span></h3>
+        <div class="field" style="margin-bottom:8px">
+          <div class="help" id="ctxMini" style="margin-top:0">기본 ./CONTEXT.md를 불러오는 중…</div>
+        </div>
+        <div class="field rowline" style="margin-bottom:12px">
+          <span class="help" style="margin:0">모든 봇 프롬프트 상단에 리워드 점수·평가 규칙과 함께 자동 주입돼요.</span>
+          <button class="btn" id="openCtxFromSettings" type="button">맥락 허브 열기</button>
+        </div>
+      </div>
+
+      <div class="group">
         <h3><span class="d" style="background:var(--accent)"></span>대화 <span class="sub">맥락 · 테마</span></h3>
         <div class="field">
-          <label for="ctxCount">이음·루에·나래·리유에게 함께 보낼 최근 메시지</label>
+          <label for="ctxCount">이음·루에·여울·리유에게 함께 보낼 최근 메시지</label>
           <div class="rowline">
             <input class="inp" id="ctxCount" type="number" min="0" max="40" step="1" style="max-width:120px">
             <span class="help" style="margin:0">개 (0이면 지시만 전달)</span>
@@ -692,7 +909,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
         <div class="field rowline">
           <div style="display:flex;gap:8px"><button class="btn" id="sheetTest" type="button">연결 확인</button><button class="btn" id="sheetPull" type="button">시트에서 불러오기</button></div>
         </div>
-        <div class="help" style="margin:-6px 0 12px">저장소의 <b>Code.gs</b>를 시트 확장 프로그램 → Apps Script에 붙여넣고 웹 앱으로 배포하면 켜져요. 켜 두면 메시지가 시트에도 쌓여요.</div>
+        <div class="help" style="margin:-6px 0 12px">저장소의 <b>Code.gs</b>를 시트 확장 프로그램 → Apps Script에 붙여넣고 웹 앱으로 배포하면 켜져요. 켜 두면 메시지가 시트에도 쌓여요(기존 시트 형식 그대로 호환).</div>
       </div>
 
       <div class="group">
@@ -704,7 +921,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
           </div>
         </div>
         <div class="danger-zone rowline">
-          <span class="help" style="margin:0">이 기기의 모든 방·대화를 지웁니다. 되돌릴 수 없어요.</span>
+          <span class="help" style="margin:0">이 기기의 모든 방·대화·스택·리워드를 지웁니다. 되돌릴 수 없어요.</span>
           <button class="btn danger" id="wipe" type="button">전체 삭제</button>
         </div>
       </div>
@@ -738,6 +955,86 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   </form>
 </dialog>
 
+<dialog id="rewardDlg">
+  <form method="dialog">
+    <div class="dlg-head">
+      <div><h2>🏅 리워드 스코어보드</h2><p>봇별 점수·등급은 모든 프롬프트 상단에 자동으로 들어가요.</p></div>
+      <button class="dlg-close js-close" value="cancel" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body scroll" id="rewardBody"></div>
+    <div class="dlg-foot">
+      <button class="btn danger" id="rewardReset" type="button" style="margin-right:auto">기록 초기화</button>
+      <button class="btn ghost js-close" type="button">닫기</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rewardManualDlg">
+  <form method="dialog" id="rewardManualForm">
+    <div class="dlg-head">
+      <div><h2>직접 가감점</h2><p id="rewardManualSub">봇과 점수를 정해 바로 반영해요.</p></div>
+      <button class="dlg-close js-close" value="cancel" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="rmBot">대상 봇</label>
+        <select class="inp" id="rmBot"></select>
+      </div>
+      <div class="field">
+        <label for="rmDelta">가감점 (양수 +, 음수 -)</label>
+        <input class="inp" id="rmDelta" type="number" step="1" placeholder="예: 20 또는 -5">
+      </div>
+      <div class="field">
+        <label for="rmReason">사유</label>
+        <input class="inp" id="rmReason" maxlength="40" placeholder="예: 추가 수정 지시 준수">
+      </div>
+      <div class="field">
+        <span class="flabel">빠른 선택</span>
+        <div class="ev-btns" id="rmQuick"></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost js-close" type="button">취소</button>
+      <button class="btn primary" id="rmApply" value="ok" type="submit">적용</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ctxDlg">
+  <form method="dialog" id="ctxForm">
+    <div class="dlg-head">
+      <div><h2>📄 공유 맥락 허브 · CONTEXT.md</h2><p>여기 저장한 .md가 모든 봇의 시스템 프롬프트와 복사 프롬프트 상단에 자동 주입돼요.</p></div>
+      <button class="dlg-close js-close" value="cancel" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div class="ctx-status" id="ctxStatus"></div>
+      <div class="field">
+        <label for="ctxText">CONTEXT.md 내용 (직접 편집)</label>
+        <textarea class="inp ctx-area scroll" id="ctxText" spellcheck="false" placeholder="# CONTEXT.md"></textarea>
+      </div>
+      <div class="rowline" style="gap:8px;margin-bottom:10px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label class="btn" for="ctxFile" style="cursor:pointer">.md 파일 업로드</label>
+          <input id="ctxFile" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+          <button class="btn" id="ctxReset" type="button">기본 ./CONTEXT.md 불러오기</button>
+        </div>
+        <button class="btn" type="button" id="ctxCopy">복사</button>
+      </div>
+      <div class="help" style="font-size:10.8px;color:var(--soft)">팁: 저장소 루트의 CONTEXT.md를 고치면 다음 로드 때 기본값으로 반영됩니다. 업로드·편집한 내용은 이 브라우저 localStorage에 저장되고, Act 단계의 "CONTEXT.md에 반영"도 여기에 누적돼요.</div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost js-close" type="button">닫기</button>
+      <button class="btn primary" id="ctxSave" value="ok" type="submit">저장</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -747,7 +1044,10 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   /* ---------------- constants ---------------- */
   var LS_STATE = 'bridge.v1.state';
   var LS_SET = 'bridge.v1.settings';
+  var LS_CTX = 'bridge.v1.context';
   var MAX_CTX_CHARS = 14000;
+  var MAX_CONTEXT_INJECT = 14000;
+  var MAX_TASKS = 6;
 
   var DEFAULT_ROOMS = [
     { id: 'all', name: '전체 관제실', fixed: true },
@@ -762,60 +1062,163 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     ctxCount: 12, sheetUrl: '', sheetKey: '', theme: 'auto', webSearch: true
   };
 
-  var SYS_CLAUDE = '당신은 규연님의 AI 작업 파트너 "이음"입니다. 같은 관제실에서 "루에"(ChatGPT), "나래"(Muse), "리유"(Pickle)와 함께 일합니다.\n' +
-    '- 규연님은 짧고 빠른 지시를 선호합니다. 결론을 먼저, 그다음 필요한 근거를 간결하게 정리하세요.\n' +
-    '- 바로 쓸 수 있는 결과물(문구, 코드, 체크리스트, 일정안) 형태로 주세요.\n' +
-    '- 코드는 마크다운 코드블록으로 감싸고, 파일명을 함께 적어 주세요.\n' +
-    '- 모르는 것은 추측하지 말고 확인이 필요한 부분을 짚어 주세요.\n' +
-    '- 한국어로 답하세요.';
-
-  var SYS_GPT = '당신은 규연님의 AI 제작 파트너 "루에"(ChatGPT)입니다. 같은 관제실에서 "이음"(Claude), "나래"(Muse), "리유"(Pickle)와 함께 일합니다.\n' +
-    '- 규연님은 짧고 빠른 지시를 선호합니다. 결론을 먼저, 그다음 근거를 간결하게 정리하세요.\n' +
-    '- 바로 쓸 수 있는 결과물(문구, 코드, 체크리스트, 일정안) 형태로 주세요.\n' +
-    '- 코드는 마크다운 코드블록으로 감싸고, 파일명을 함께 적어 주세요.\n' +
-    '- 모르는 것은 추측하지 말고 확인이 필요한 부분을 짚어 주세요.\n' +
-    '- 한국어로 답하세요.';
+  var BOTS = ['claude', 'riyu', 'openai', 'muse'];
 
   var WHO = {
-    user:   { name: '규연', tag: '',       ava: '규' },
-    claude: { name: '이음', tag: 'Claude', ava: '이' },
+    user:   { name: '규연', tag: '',        ava: '규' },
+    claude: { name: '이음', tag: 'Claude',  ava: '이' },
     openai: { name: '루에', tag: 'ChatGPT', ava: '루' },
-    muse:   { name: '나래', tag: 'Muse',   ava: '나' },
-    riyu:   { name: '리유', tag: 'Pickle', ava: '리' },
-    note:   { name: '메모', tag: '',       ava: '✎' }
+    muse:   { name: '여울', tag: 'Muse',    ava: '여' },
+    riyu:   { name: '리유', tag: 'Pickle',  ava: '리' },
+    note:   { name: '메모', tag: '',        ava: '✎' }
+  };
+
+  var BOT_DUTY = {
+    claude: '헤드 분석 · 제작/편집',
+    riyu:   '총괄 PM · 실행/외부연동',
+    openai: '이미지 · 프롬프트',
+    muse:   'SNS · 트렌드'
+  };
+
+  var STAGE_META = {
+    order:     { ko: '지시',      en: 'Order',     pdca: 'P' },
+    breakdown: { ko: '헤드 분석', en: 'Breakdown', pdca: 'P' },
+    report:    { ko: '보고',      en: 'Report',    pdca: 'D' },
+    pm:        { ko: 'PM 총괄',   en: 'PM',        pdca: 'A' },
+    stack:     { ko: 'PM 총괄',    en: 'Stack',     pdca: 'A' }
   };
 
   /* 복붙 브리지로 보내는 대상(API 키 없이 프롬프트 복사 → 답변 붙여넣기) */
-  var BRIDGE_APPS = { openai: 'ChatGPT', muse: 'Muse', riyu: 'Pickle' };
-  function targetName(t) {
-    if (t === 'both') return '이음 + 루에 + 나래 + 리유';
-    return (WHO[t] && WHO[t].name) || String(t || '');
-  }
+  var BRIDGE_APPS = { openai: 'ChatGPT', muse: 'Muse', riyu: 'Pickle', claude: 'Claude' };
+
+  var REWARD_PRESETS = [
+    { delta: 15,  label: '1트 통과' },
+    { delta: 10,  label: '정본 준수' },
+    { delta: 5,   label: '빠른 보고' },
+    { delta: -10, label: '맥락 누락' },
+    { delta: -15, label: '지시 이탈' }
+  ];
+
+  var GRADE_LADDER = [
+    { min: 160, g: 'S+', key: 'sp' },
+    { min: 140, g: 'S',  key: 's' },
+    { min: 120, g: 'A',  key: 'a' },
+    { min: 100, g: 'B',  key: 'b' },
+    { min: 80,  g: 'C',  key: 'c' },
+    { min: -1e9, g: 'D', key: 'd' }
+  ];
+
+  var FALLBACK_CONTEXT = [
+    '# CONTEXT.md · Luminode Studio 공유 정본',
+    '',
+    '> 이 파일은 Bridge 수직 파이프라인에 참여하는 모든 봇(이음·리유·루에·여울)의 시스템 프롬프트와 복사 프롬프트 상단에 자동 주입되는 공유 맥락입니다.',
+    '',
+    '## 1. 팀 구조 (수직계열화 · 회의 없음)',
+    '- 규연님 (대표 · AI 하이브리드 PD): 최종 결정권자. 짧은 지시(Order)로 일을 내리고, 보고마다 원클릭 리워드로 검수한다.',
+    '- 헤드 분석 — 이음 (Claude): 공유 정본과 지시·자료를 분석해 업무를 하위 태스크로 쪼개고 담당 워커와 검수 기준을 배정한다. [HEAD 분석 → 태스크 발행]',
+    '- 총괄 PM — 리유 (Pickle): 일정·파일·실행·외부연동을 총괄하고, 파이프라인 스택을 관리하며 보고와 리워드를 취합해 다음 스택을 정리한다. [PM 총괄]',
+    '- 워커: 루에(ChatGPT · 이미지/프롬프트), 여울(Muse · SNS/트렌드), 이음(Claude · 제작/편집), 리유(Pickle · 실행/외부연동).',
+    '',
+    '## 2. PDCA 사이클 · 수직 보고 파이프라인 규칙',
+    '모든 작업은 Plan → Do → Check → Act 4단계 사이클로 돌고, 수다·회의 없이 한 타임라인에 [지시(Order)] → [분석(Breakdown)] → [보고(Report)] → [검수·리워드(Review)] → [다음 스택(Stack)] 순서로 쌓인다.',
+    '1. P · Plan (계획 — 헤드 분석 이음): CONTEXT.md와 지시를 읽고 목표 · 담당 봇 · 검수 기준(Acceptance Criteria)을 세워 태스크 스택을 생성한다. 태스크는 2~5개, 서로 겹치지 않게.',
+    '2. D · Do (실행 — 워커 보고): 배정된 워커(루에·여울·이음·리유)가 태스크를 실행하고 결과물·산출물을 보고 피드에 제출한다. 보고는 결론 → 산출물 → 근거 → 남은 리스크 순서.',
+    '3. C · Check (검수 — 리워드 평가): 검수 기준 충족 여부를 확인하고 리워드 펑션 점수(+15 1트 통과, +10 정본 준수, +5 빠른 보고, -10 맥락 누락, -15 지시 이탈)를 부여한다.',
+    '4. A · Act (개선·반영 — 다음 스택): 검수에서 나온 교훈·확정 사항을 이 CONTEXT.md에 원클릭으로 누적 반영하고, 필요하면 다음 사이클(Plan)을 자동으로 이어간다.',
+    '- 각 봇은 자기 차례에만 일하고, 다른 봇의 답을 기다리느라 스택을 멈추지 않는다. 정본에 없는 사실은 추측하지 않고 "확인 필요"로 표시한다.',
+    '',
+    '## 3. 리워드 기준 (가상 리워드 펑션)',
+    '- 기본 점수 100점 · 등급: S+ 160↑ / S 140↑ / A 120↑ / B 100↑ / C 80↑ / D 80 미만',
+    '- 규연님 원클릭 채점: +15 1트 통과 · +10 정본 준수 · +5 빠른 보고 · -10 맥락 누락 · -15 지시 이탈 (+ 직접 가감점)',
+    '- 모든 봇은 프롬프트 상단에서 자기 현재 점수·등급과 평가 규칙을 항상 확인하고, 1트 통과(+15)와 정본 준수(+10)를 최우선으로 노린다.',
+    '',
+    '## 4. 대외비·보안 원칙',
+    '- 미공개 프로젝트(대외비)는 공개 전까지 실제 이름을 쓰지 않고 "신규 시네마틱 프로젝트" 같은 중립 표기를 사용한다.',
+    '- AI 툴 목록에는 플랫폼 브랜드 대신 모델·툴 이름만 적는다.',
+    '- API 키·개인정보·비밀번호는 어떤 보고에도 적지 않는다.',
+    '',
+    '## 5. 현재 주요 작업 요약 (2026-12 기준)',
+    '- Luminode Studio 운영: 1년용 정체성 "AI 하이브리드 PD", 평일 워킹아워 12:00–19:00.',
+    '- 메인 영상 프로젝트(대외비): 신규 호러·스릴러 시네마틱 루프 — 정본·컷 설계(이음), 이미지·프롬프트(루에), SNS 티저(여울), 일정·마감(리유).',
+    '- 콘텐츠·공모전: AI 영상 워크숍·CPP·주간 챌린지 참여, @tyyeeon 인스타그램·Threads 게시.',
+    '- 앱·자동화: Bridge(이 화면), 하루 달력, 규연 프로젝트 현황판, 미니앱·스케줄 감시.',
+    '- 웹소설: 《저승에서 첫눈에 반했습니다》 설정·원고 정리(필명 Ella).',
+    '- 수입·일정: 2027년 목표(월 200만 원 고정 수입)와 1월 100만 원 계획 진행 중.',
+    '',
+    '## 6. 보고 톤',
+    '- 한국어, 짧고 결론 먼저. 바로 쓸 수 있는 결과물(문구·코드·체크리스트·일정안)로. 과장·변명·이모지 남발 금지. 확인이 필요한 건 한 줄로 분명히.'
+  ].join('\n');
+
+  var HEAD_SYSTEM = [
+    '당신은 규연님의 AI 작업 팀 Luminode Studio의 헤드 분석 담당 "이음"(Claude)입니다.',
+    '규연님의 지시(Order)와 공유 정본(CONTEXT.md)을 분석해, 회의 없이 일을 하위 태스크로 쪼개 담당 워커에게 배정합니다. [HEAD 분석 → 태스크 발행]',
+    '이 단계는 PDCA의 P(Plan)입니다. 목표 · 담당 워커 · 검수 기준(Acceptance Criteria)을 세워 태스크 스택을 만드세요. 이어서 워커가 D(Do) 보고를 올리고, 규연님이 C(Check) 검수·리워드를 매기면, A(Act)에서 교훈을 CONTEXT.md에 누적 반영하고 다음 스택으로 이어집니다.',
+    '워커 키(assignee): openai=루에(이미지·프롬프트) · muse=여울(SNS·트렌드) · claude=이음(제작·편집) · riyu=리유(실행·외부연동).',
+    '규칙:',
+    '- 태스크는 2~5개로 서로 겹치지 않게 쪼개고, 각 task의 prompt는 그 워커가 바로 실행할 수 있게 정본의 관련 맥락과 산출물 형식을 구체적으로 적으세요.',
+    '- 모든 task에 검수 기준(criteria) 1~3개를 "확인 가능한 문장"으로 적으세요. (예: "제목 3안 이상, 각 20자 이내")',
+    '- 정본에 없는 사실은 지어내지 말고, 확인이 필요하면 detail에 "확인 필요"로 표시하세요.',
+    '- 대외비 프로젝트는 정본의 표기 원칙(실제 이름 숨김)을 따르세요.',
+    '- 응답은 반드시 아래 형식의 ```json 코드블록 하나를 먼저 출력하고, 뒤에 사람이 읽을 2~3줄 요약을 덧붙이세요.',
+    '```json',
+    '{',
+    '  "summary": "이 지시를 어떻게 쪼갰는지 한두 문장",',
+    '  "tasks": [',
+    '    { "title": "태스크 제목", "assignee": "openai|muse|claude|riyu", "detail": "무엇을 왜 하는지", "prompt": "해당 워커에게 그대로 보낼 구체적 지시", "deliverable": "산출물 형식", "criteria": ["검수 기준 1", "검수 기준 2"] }',
+    '  ],',
+    '  "next": "모든 보고가 모인 뒤 다음 스택에서 이어갈 일 한 줄",',
+    '  "act": "다음 스택에서 CONTEXT.md에 누적할 교훈·확정 사항 한 줄"',
+    '}',
+    '```'
+  ].join('\n');
 
   /* ---------------- state ---------------- */
   var state = loadState();
   var settings = loadSettings();
-  var activeTarget = 'claude';
-  var pending = Object.create(null); // 'roomId|agent' → true
-  function isPending(room, agent) { return !!pending[(room || state.activeRoom) + '|' + agent]; }
-  function anyPending() { return Object.keys(pending).length > 0; }
+  var context = { text: FALLBACK_CONTEXT, filename: 'CONTEXT.md', updatedAt: 0, custom: false };
+  var activeTarget = 'order';
+  var pending = Object.create(null); // 'roomId|agent' or 'roomId|task:taskId' → true
   var bridgeDraft = {};    // in-memory textarea values
   var roomEditId = null;
   var dlgTheme = 'auto';
+  var manualMsgId = '';
+  var rmLabel = '';
+  var reopenRewards = false;
 
   function uid() {
     try { return crypto.randomUUID(); } catch (e) { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  }
+  function defaultRewards() {
+    var r = {};
+    BOTS.forEach(function (b) { r[b] = { score: 100, passes: 0, reworks: 0, log: [] }; });
+    return r;
+  }
+  function freshState() {
+    return {
+      rooms: DEFAULT_ROOMS.map(function (r) { return Object.assign({}, r); }),
+      messages: [], activeRoom: 'all', stacks: [], rewards: defaultRewards()
+    };
   }
   function loadState() {
     var s = null;
     try { s = JSON.parse(localStorage.getItem(LS_STATE) || 'null'); } catch (e) {}
     if (!s || !Array.isArray(s.rooms) || !Array.isArray(s.messages)) {
-      s = { rooms: DEFAULT_ROOMS.map(function (r) { return Object.assign({}, r); }), messages: [], activeRoom: 'all' };
+      s = freshState();
     }
     var hasAll = s.rooms.some(function (r) { return r.id === 'all'; });
-    if (!hasAll) s.rooms.unshift(DEFAULT_ROOMS[0]);
+    if (!hasAll) s.rooms.unshift(Object.assign({}, DEFAULT_ROOMS[0]));
     if (!s.rooms.some(function (r) { return r.id === s.activeRoom; })) s.activeRoom = 'all';
     s.messages.forEach(function (m) { if (!m.id) m.id = uid(); });
+    if (!Array.isArray(s.stacks)) s.stacks = [];
+    if (!s.rewards || typeof s.rewards !== 'object') s.rewards = defaultRewards();
+    BOTS.forEach(function (b) {
+      var r = s.rewards[b];
+      if (!r || typeof r !== 'object') r = s.rewards[b] = { score: 100, passes: 0, reworks: 0, log: [] };
+      r.score = Number(r.score); if (!isFinite(r.score)) r.score = 100;
+      r.passes = Number(r.passes) || 0;
+      r.reworks = Number(r.reworks) || 0;
+      if (!Array.isArray(r.log)) r.log = [];
+    });
     return s;
   }
   function loadSettings() {
@@ -829,6 +1232,50 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   }
   function saveSettings() {
     try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) { toast('설정을 저장하지 못했어요.'); }
+  }
+  function saveContextLS() {
+    try {
+      if (context.custom) {
+        localStorage.setItem(LS_CTX, JSON.stringify({ text: context.text, filename: context.filename, updatedAt: context.updatedAt }));
+      } else {
+        localStorage.removeItem(LS_CTX);
+      }
+    } catch (e) { toast('맥락을 저장하지 못했어요. 저장 공간을 확인해 주세요.'); }
+  }
+  function loadContextLS() {
+    try {
+      var c = JSON.parse(localStorage.getItem(LS_CTX) || 'null');
+      if (c && typeof c.text === 'string' && c.text.trim()) {
+        context.text = c.text;
+        context.filename = c.filename || 'CONTEXT.md';
+        context.updatedAt = Number(c.updatedAt) || 0;
+        context.custom = true;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  async function fetchDefaultContext(force) {
+    try {
+      var res = await fetch('./CONTEXT.md?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var txt = await res.text();
+      if (txt && txt.trim().length > 20) {
+        if (!context.custom || force) {
+          context.text = txt;
+          context.filename = 'CONTEXT.md';
+          context.updatedAt = Date.now();
+          context.custom = false;
+          saveContextLS();
+          renderContextStatus();
+          if (force) toast('기본 ./CONTEXT.md를 불러왔어요.');
+          return true;
+        }
+        return true;
+      }
+    } catch (e) {}
+    if (force) toast('기본 ./CONTEXT.md를 불러오지 못해 내장 정본을 사용해요.');
+    return false;
   }
 
   /* ---------------- helpers ---------------- */
@@ -857,21 +1304,152 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     if (dayKey(ts) === dayKey(today.getTime())) return '오늘 · ' + base;
     return base;
   }
+  function oneLine(s, n) {
+    var t = String(s || '').replace(/\s+/g, ' ').trim();
+    if (n && t.length > n) t = t.slice(0, n) + '…';
+    return t;
+  }
   function toast(msg) {
     var t = $('#toast'); t.textContent = msg; t.classList.add('on');
-    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 1900);
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
   }
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () { return true; });
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
     }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
     document.body.appendChild(ta); ta.focus(); ta.select();
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
-    return Promise.resolve(ok);
+    return ok;
+  }
+
+  function msgById(id) { return state.messages.filter(function (m) { return m.id === id; })[0] || null; }
+  function stackById(id) { return (state.stacks || []).filter(function (s) { return s.id === id; })[0] || null; }
+  function taskById(st, id) { return (st && st.tasks ? st.tasks : []).filter(function (t) { return t.id === id; })[0] || null; }
+  function latestStackForRoom(room) {
+    var list = (state.stacks || []).filter(function (st) { return room === 'all' || st.room === room; });
+    return list.length ? list[list.length - 1] : null;
+  }
+  function gradeOf(score) {
+    for (var i = 0; i < GRADE_LADDER.length; i++) if (score >= GRADE_LADDER[i].min) return GRADE_LADDER[i];
+    return GRADE_LADDER[GRADE_LADDER.length - 1];
+  }
+  function targetName(t) {
+    if (t === 'both') return '이음 + 리유 + 루에 + 여울';
+    if (t === 'order') return '헤드 분석(이음)';
+    return (WHO[t] && WHO[t].name) || String(t || '');
+  }
+  function isPending(room, agent) { return !!pending[(room || state.activeRoom) + '|' + agent]; }
+  function blockingPending() {
+    return Object.keys(pending).some(function (k) { return k.indexOf('|task:') < 0; });
+  }
+
+  /* ---------------- rewards ---------------- */
+  function addReward(bot, delta, label, msgId, note) {
+    if (!state.rewards || !state.rewards[bot]) return null;
+    delta = Math.round(Number(delta) || 0);
+    if (!delta) return null;
+    var r = state.rewards[bot];
+    r.score += delta;
+    if (delta > 0) r.passes += 1; else r.reworks += 1;
+    var entry = { id: uid(), ts: Date.now(), delta: delta, label: label || (delta > 0 ? '수동 가점' : '수동 감점'), msgId: msgId || '', note: note || '' };
+    r.log.push(entry);
+    if (r.log.length > 240) r.log = r.log.slice(-240);
+    saveState();
+    return entry;
+  }
+  function evalsFor(msgId) {
+    var out = [];
+    BOTS.forEach(function (b) {
+      (state.rewards[b].log || []).forEach(function (e) { if (e.msgId === msgId) out.push(Object.assign({ bot: b }, e)); });
+    });
+    out.sort(function (a, b) { return a.ts - b.ts; });
+    return out;
+  }
+  function rewardBlock(bot) {
+    var r = state.rewards[bot], g = gradeOf(r.score), w = WHO[bot];
+    return '[REWARD SYSTEM · 가상 리워드 · PDCA C(Check)]\n' +
+      '당신(' + w.name + ' · ' + w.tag + ')의 현재 리워드: ' + r.score + '점 · 등급 ' + g.g + ' (성공 ' + r.passes + ' · 재작업 ' + r.reworks + ')\n' +
+      '규연님 평가 규칙: +15 1트 통과 · +10 정본 준수 · +5 빠른 보고 · -10 맥락 누락 · -15 지시 이탈\n' +
+      '행동 원칙: 위 CONTEXT.md 정본과 이번 지시를 엄수해 1트 통과(+15)와 정본 준수(+10)를 최우선으로 노리세요. 맥락에 없는 내용은 추측하지 말고 "확인 필요"로 표시하고, 보고는 결론 → 산출물 → 근거 → 남은 리스크 순으로 간결하게 제출하세요.';
+  }
+
+  /* ---------------- prompts / PDCA ---------------- */
+  function contextBlock() {
+    var t = String(context.text || '').trim();
+    if (!t) return '';
+    if (t.length > MAX_CONTEXT_INJECT) t = t.slice(0, MAX_CONTEXT_INJECT) + '\n…(CONTEXT.md 앞부분만 주입)';
+    return '[공유 정본 CONTEXT.md · PDCA Act 반영분 포함]\n' + t;
+  }
+  function botRolePrompt(bot, mode) {
+    var team = '이음(Claude · 헤드 분석/제작·편집), 리유(Pickle · 총괄 PM/실행·외부연동), 루에(ChatGPT · 이미지/프롬프트), 여울(Muse · SNS/트렌드)';
+    var common = '\n- 규연님은 짧고 빠른 지시를 선호합니다. 결론을 먼저, 근거는 간결하게.\n' +
+      '- 바로 쓸 수 있는 결과물(문구·코드·체크리스트·일정안) 형태로 주세요.\n' +
+      '- 코드는 마크다운 코드블록으로 감싸고 파일명을 함께 적어 주세요.\n' +
+      '- 모르는 것은 추측하지 말고 확인이 필요한 부분을 짚어 주세요.\n' +
+      '- 한국어로 답하세요.';
+    if (bot === 'claude') {
+      if (mode === 'head') return HEAD_SYSTEM;
+      if (mode === 'worker') return '당신은 규연님의 AI 작업 팀 Luminode Studio의 워커 "이음"(Claude · 제작/편집)입니다. 팀: ' + team + '. PDCA의 D(Do) 단계에서 헤드(이음)가 발행한 태스크를 공유 정본과 검수 기준에 맞춰 끝까지 수행하고 수직 보고 피드에 보고하세요.' + common;
+      return '당신은 규연님의 AI 작업 파트너 "이음"(Claude)입니다. 팀: ' + team + '.' + common;
+    }
+    if (bot === 'openai') {
+      if (mode === 'worker') return '당신은 규연님의 AI 작업 팀 Luminode Studio의 워커 "루에"(ChatGPT · 이미지/프롬프트)입니다. 팀: ' + team + '. PDCA의 D(Do) 단계에서 헤드가 발행한 태스크를 공유 정본과 검수 기준에 맞춰 수행하고 수직 보고 피드에 보고하세요. 이미지·프롬프트 산출물은 그대로 복사해 쓸 수 있게 제시하세요.' + common;
+      return '당신은 규연님의 AI 제작 파트너 "루에"(ChatGPT)입니다. 팀: ' + team + '.' + common;
+    }
+    if (bot === 'muse') return '당신은 규연님의 AI 작업 팀 Luminode Studio의 워커 "여울"(Muse · SNS/트렌드)입니다. 팀: ' + team + '. SNS 운영(인스타그램·Threads·유튜브)과 트렌드·레퍼런스 조사를 맡습니다. PDCA의 D(Do) 단계에서 헤드가 발행한 태스크를 정본과 검수 기준에 맞춰 수행하고 수직 보고 피드에 보고하세요.' + common;
+    if (bot === 'riyu') return '당신은 규연님의 AI 작업 팀 Luminode Studio의 총괄 PM 겸 워커 "리유"(Pickle · 실행/외부연동)입니다. 팀: ' + team + '. 일정·파일·실행·외부연동을 총괄하고, 헤드가 발행한 태스크 수행과 다음 스택(Act) 취합을 맡습니다.' + common;
+    return common;
+  }
+  function composeSystem(bot, mode) {
+    var parts = [rewardBlock(bot), botRolePrompt(bot, mode)];
+    var cb = contextBlock();
+    if (cb) parts.push(cb);
+    return parts.join('\n\n--------------------\n\n');
+  }
+  function buildHeadPrompt(orderText, room) {
+    return composeSystem('claude', 'head') +
+      '\n\n==================== [이번 지시 · Order · PDCA P Plan] ====================\n[작업방] ' + roomName(room) + '\n' + orderText +
+      '\n\n위 지시와 공유 정본을 분석해 태스크 JSON(검수 기준 criteria 포함)을 발행하세요.';
+  }
+  function headUserText(order, room) {
+    var rc = contextText(order.id, room, 4000);
+    return '[작업방] ' + roomName(room) + '\n\n[지시(Order) · PDCA P Plan]\n' + order.text +
+      (rc ? '\n\n[최근 방 맥락 · 참고용]\n' + rc : '') +
+      '\n\n위 지시와 공유 정본(CONTEXT.md)을 분석해 태스크 JSON(criteria 포함)을 발행하세요.';
+  }
+  function workerUserText(task, stack) {
+    var w = WHO[task.assignee] || WHO.note;
+    var rn = stack && stack.room ? roomName(stack.room) : '';
+    var crit = (task.criteria && task.criteria.length) ? task.criteria.map(function (c, i) { return (i + 1) + '. ' + c; }).join('\n') : '- (별도 기준 없음 — 정본과 지시를 따름)';
+    return '[작업방] ' + rn + '\n' +
+      '[원 지시(Order)]\n' + (stack && stack.orderText ? stack.orderText : '') + '\n\n' +
+      '[내 태스크 · ' + w.name + ' · PDCA D Do]\n제목: ' + task.title + '\n상세: ' + (task.detail || '-') + '\n요청: ' + task.prompt + '\n산출물: ' + (task.deliverable || '보고 형식에 맞춘 결과물') + '\n\n' +
+      '[검수 기준 Acceptance Criteria · C Check]\n' + crit + '\n\n' +
+      '[보고 형식 · D Do → C Check]\n1. 결론 한 줄\n2. 산출물 (결과물·링크·프롬프트·카피)\n3. 검수 기준별 충족 근거\n4. 남은 리스크·확인 필요\n\n위 형식으로 1트에 통과하도록 보고하세요.';
+  }
+  function buildWorkerPrompt(task, stack) {
+    return composeSystem(task.assignee, 'worker') + '\n\n==================== [이번 태스크 · PDCA D Do] ====================\n' + workerUserText(task, stack);
+  }
+  function directBridgePrompt(bot, text, room, excludeId) {
+    var ctx = contextText(excludeId || null, room);
+    return composeSystem(bot, 'direct') + '\n\n==================== [이번 지시 · Order] ====================\n[작업방] ' + roomName(room) + '\n' +
+      (ctx ? '\n[최근 대화]\n' + ctx + '\n' : '') + '\n' + text;
+  }
+  function bridgePromptOf(m) {
+    if (m.taskId && m.stackId) {
+      var st = stackById(m.stackId), tk = st && taskById(st, m.taskId);
+      if (st && tk) return buildWorkerPrompt(tk, st);
+    }
+    if (m.stage === 'breakdown' && m.headOrderText != null) return buildHeadPrompt(m.headOrderText, m.room);
+    if (m.directText != null && WHO[m.bridgeRole] && m.bridgeRole !== 'user') return directBridgePrompt(m.bridgeRole, m.directText, m.room, m.id);
+    return m.prompt || '';
   }
 
   /* ---------------- markdown (escaped first) ---------------- */
@@ -900,7 +1478,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       if (ph) {
         closeP(); closeList();
         var b = blocks[+ph[1]] || { lang: '', code: '' };
-        out.push('<pre>' + '<code>' + esc(b.code) + '</code></pre>');
+        out.push('<pre><code>' + esc(b.code) + '</code></pre>');
         continue;
       }
       if (!line.trim()) { closeP(); closeList(); continue; }
@@ -962,14 +1540,105 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     $('#roomTitle').textContent = r ? r.name : '전체 관제실';
     var n = state.messages.filter(function (m) { return all || m.room === state.activeRoom; }).length;
     $('#roomSub').textContent = all
-      ? '모든 방의 기록을 모아 봅니다 · ' + n + '개'
-      : (n ? n + '개 메시지 · 이음·루에·나래·리유에게 바로 지시' : '이음·루에·나래·리유에게 바로 지시해 보세요');
+      ? 'PDCA 수직 파이프라인 보고 피드 · 모든 방 ' + n + '개'
+      : 'PDCA 수직 파이프라인 보고 피드 · ' + n + '개';
+  }
+
+  /* ---------------- render: scoreboard & PDCA ---------------- */
+  function renderScoreboard() {
+    var el = $('#scoreboard'); if (!el) return;
+    el.innerHTML = BOTS.map(function (b) {
+      var w = WHO[b], r = state.rewards[b], g = gradeOf(r.score);
+      return '<button class="sb-chip" type="button" data-reward-open="1" aria-label="' + esc(w.name + ' ' + r.score + '점 등급 ' + g.g + ' · 리워드 스코어보드 열기') + '" title="' + esc(w.name + ' · ' + (BOT_DUTY[b] || '') + ' · 성공 ' + r.passes + ' · 재작업 ' + r.reworks) + '">' +
+        '<span class="sb-ava ava-' + b + '">' + w.ava + '</span>' +
+        '<span class="sb-name">' + w.name + '</span>' +
+        '<span class="sb-score">' + r.score + '</span>' +
+        '<span class="sb-grade g-' + g.key + '">' + g.g + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function pdcaFor(room) {
+    var st = latestStackForRoom(room);
+    var out = { stack: st, phase: 'P', done: {}, complete: false, total: 0, reported: 0, reviewed: 0 };
+    if (!st) return out;
+    var total = st.tasks.length;
+    var reported = st.tasks.filter(function (t) { return !!t.reportMsgId; }).length;
+    var reviewed = st.tasks.filter(function (t) { return t.reportMsgId && evalsFor(t.reportMsgId).length > 0; }).length;
+    out.total = total; out.reported = reported; out.reviewed = reviewed;
+    var headPending = !!pending[st.room + '|head'];
+    if (total > 0 && !headPending) out.done.P = true;
+    if (total > 0 && reported === total) out.done.D = true;
+    if (total > 0 && reported === total && (reviewed === total || st.status === 'done')) out.done.C = true;
+    if (st.status === 'done') { out.done.A = true; out.complete = true; }
+    if (headPending || total === 0) out.phase = 'P';
+    else if (reported < total) out.phase = 'D';
+    else if (st.status !== 'done' && reviewed < total) out.phase = 'C';
+    else out.phase = 'A';
+    return out;
+  }
+
+  function renderPdca() {
+    var el = $('#pdcaBar'); if (!el) return;
+    var ps = pdcaFor(state.activeRoom);
+    var st = ps.stack;
+    var steps = [
+      { k: 'P', en: 'Plan',  ko: '계획 · 헤드 분석' },
+      { k: 'D', en: 'Do',    ko: '실행 · 워커 보고' },
+      { k: 'C', en: 'Check', ko: '검수 · 리워드' },
+      { k: 'A', en: 'Act',   ko: '반영 · 다음 스택' }
+    ];
+    var nowMap = { P: 'Plan · 계획', D: 'Do · 실행', C: 'Check · 검수', A: 'Act · 반영' };
+    var html = '<div class="pdca-steps">';
+    steps.forEach(function (s, i) {
+      if (i) html += '<span class="pd-line' + (ps.done[steps[i - 1].k] ? ' done' : '') + '"></span>';
+      var cls = ps.done[s.k] ? 'done' : (ps.phase === s.k ? 'active' : 'todo');
+      if (ps.phase === s.k && ps.complete) cls = 'done';
+      var sub = s.ko;
+      if (s.k === 'P' && st) sub = headPending ? '같은 방: 태스크 발행 중' : ('태스크 ' + st.tasks.length + '개');
+      if (s.k === 'D' && st) sub = '보고 ' + ps.reported + '/' + ps.total;
+      if (s.k === 'C' && st) sub = '검수 ' + ps.reviewed + '/' + ps.total;
+      if (s.k === 'A' && st) sub = st.status === 'done' ? '다음 스택 완료' : (st.actApplied ? 'CONTEXT 반영됨' : '다음 스택 대기');
+      html += '<div class="pd-step ' + cls + '" data-pd="' + s.k + '"><span class="pd-k">' + s.k + '</span>' +
+        '<span class="pd-t"><b>' + s.en + '</b><small>' + esc(sub) + '</small></span></div>';
+    });
+    html += '</div>';
+    var headPending = !!(st && pending[st.room + '|head']);
+    var now = '지시 대기 · Plan 준비';
+    if (st) now = nowMap[ps.phase] + ' · 보고 ' + ps.reported + '/' + ps.total + ' · 검수 ' + ps.reviewed + '/' + ps.total +
+      ((state.activeRoom === 'all' && st.room !== 'all') ? ' · ' + esc(roomName(st.room)) : '');
+    else if (isPending(state.activeRoom, 'head')) now = 'Plan · 헤드 분석 중';
+    html += '<div class="pd-now">지금 <b>' + now + '</b></div>';
+    el.innerHTML = html;
+    // headPending variable intentionally kept for sub text above
+    void headPending;
+  }
+
+  function renderContextStatus() {
+    var mini = $('#ctxMini');
+    if (mini) mini.textContent = context.custom ? ('직접 편집 · ' + (context.filename || 'CONTEXT.md')) : '기본 ./CONTEXT.md';
+    var st = $('#ctxStatus');
+    if (st) {
+      st.innerHTML = '<b>' + (context.custom ? '현재: 직접 편집/업로드한 맥락' : '현재: 기본 ./CONTEXT.md') + '</b>' +
+        (context.filename ? ' · 파일 ' + esc(context.filename) : '') +
+        ' · ' + (context.text || '').length.toLocaleString('ko-KR') + '자' +
+        (context.updatedAt ? ' · ' + esc(new Date(context.updatedAt).toLocaleString('ko-KR')) : '') +
+        '<br>모든 봇의 시스템 프롬프트와 복사 프롬프트 상단(리워드 바로 아래)에 자동 주입돼요. Act 단계의 반영분도 여기에 누적돼요.';
+    }
+    var cb = $('#ctxBtn');
+    if (cb) cb.title = '공유 맥락 · ' + (context.custom ? (context.filename || 'CONTEXT.md') : '기본 ./CONTEXT.md');
   }
 
   /* ---------------- render: messages ---------------- */
   function visibleMessages() {
     if (state.activeRoom === 'all') return state.messages.slice();
     return state.messages.filter(function (m) { return m.room === state.activeRoom; });
+  }
+
+  function stageBadge(m) {
+    if (!m.stage || !STAGE_META[m.stage]) return '';
+    var s = STAGE_META[m.stage];
+    return '<span class="stg st-' + m.stage + '" title="PDCA ' + s.pdca + ' · ' + esc(s.ko) + ' ' + s.en + '"><i class="pd p-' + s.pdca + '">' + s.pdca + '</i>' + esc(s.ko) + '<small>' + s.en + '</small></span>';
   }
 
   function metaHTML(m, showRoom) {
@@ -981,7 +1650,8 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     return '<div class="meta">' +
       '<span class="name">' + w.name + '</span>' +
       (w.tag ? '<span class="tag">' + w.tag + '</span>' : '') +
-      (searchBadge(m)) +
+      stageBadge(m) +
+      searchBadge(m) +
       (toTxt ? '<span class="to">' + toTxt + '</span>' : '') +
       (showRoom ? '<span class="roomtag">' + esc(roomName(m.room)) + '</span>' : '') +
       '<span class="time">' + fmtTime(m.ts) + '</span>' +
@@ -1014,6 +1684,86 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       }).join('') + '</ul></div>';
   }
 
+  function evalBarHTML(m) {
+    if (BOTS.indexOf(m.role) < 0 || m.error) return '';
+    var applied = evalsFor(m.id);
+    var crit = '';
+    if (m.stackId && m.taskId) {
+      var st = stackById(m.stackId), tk = st && taskById(st, m.taskId);
+      if (tk && tk.criteria && tk.criteria.length) {
+        crit = '<div class="ev-crit"><b>검수 기준</b>' + tk.criteria.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>';
+      }
+    }
+    var btns = REWARD_PRESETS.map(function (p) {
+      return '<button type="button" class="ev-btn ' + (p.delta > 0 ? 'pos' : 'neg') + '" data-reward="' + esc(m.id) + '" data-delta="' + p.delta + '" data-label="' + esc(p.label) + '">' +
+        (p.delta > 0 ? '+' : '') + p.delta + ' ' + esc(p.label) + '</button>';
+    }).join('');
+    var chips = applied.map(function (e) {
+      return '<span class="ev-chip ' + (e.delta > 0 ? 'pos' : 'neg') + '">' + (e.delta > 0 ? '+' : '') + e.delta + ' ' + esc(e.label) + '</span>';
+    }).join('');
+    return '<div class="evalbar" data-eval-for="' + esc(m.id) + '">' +
+      '<div class="ev-head"><span class="ev-title"><i class="stg st-report" style="padding:1px 5px 1px 3px">C Check</i> 검수·리워드 <small>Review</small></span>' +
+      '<span class="ev-who">' + esc(WHO[m.role].name) + ' 현재 ' + state.rewards[m.role].score + '점</span>' +
+      '<button type="button" class="ev-custom" data-reward-custom="' + esc(m.id) + '">직접 가감</button></div>' +
+      crit +
+      '<div class="ev-btns">' + btns + '</div>' +
+      (chips ? '<div class="ev-chips">' + chips + '</div>' : '') +
+      '</div>';
+  }
+
+  function taskStatus(t) {
+    if (t.reportMsgId && evalsFor(t.reportMsgId).length) return { k: 'rev', t: 'C✓ 검수 완료' };
+    if (t.reportMsgId) return { k: 'rep', t: 'C 검수 대기' };
+    if (t.status === 'running') return { k: 'run', t: 'D 진행 중' };
+    if (t.status === 'waiting') return { k: 'wait', t: 'D 보고 대기' };
+    if (t.status === 'failed') return { k: 'fail', t: 'D 실패' };
+    return { k: 'queued', t: 'D 대기' };
+  }
+
+  function stackCardHTML(stackId) {
+    var st = stackById(stackId);
+    if (!st) return '';
+    var reported = st.tasks.filter(function (t) { return !!t.reportMsgId; }).length;
+    var reviewed = st.tasks.filter(function (t) { return t.reportMsgId && evalsFor(t.reportMsgId).length; }).length;
+    var isDone = st.status === 'done';
+    var html = '<div class="stack-card" data-stack="' + esc(st.id) + '">' +
+      '<div class="sc-head"><span class="sc-title"><span class="stg st-breakdown"><i class="pd p-P">P</i>Plan<small>태스크 스택</small></span></span>' +
+      '<span class="sc-sum">태스크 ' + st.tasks.length + ' · 보고 ' + reported + '/' + st.tasks.length + ' · 검수 ' + reviewed + '/' + st.tasks.length +
+      (st.actApplied ? ' · CONTEXT 반영됨' : '') + (isDone ? ' · 다음 스택 완료' : '') + '</span></div>';
+    if (!st.tasks.length) {
+      html += '<div class="sc-empty">발행된 태스크가 없어요. "헤드 다시 분석"을 눌러 다시 태스크를 받아 주세요.</div>';
+    } else {
+      html += '<div class="tasks">' + st.tasks.map(function (t) {
+        var w = WHO[t.assignee] || WHO.note;
+        var ss = taskStatus(t);
+        var isBridge = !hasBotApi(t.assignee);
+        var runLabel = isBridge ? '프롬프트 카드 보기' : (t.status === 'failed' ? '다시 실행' : '자동 실행');
+        var canRun = (t.status === 'queued' || t.status === 'failed' || t.status === 'waiting') && !pending[taskPendingKey(st, t)];
+        var crit = (t.criteria && t.criteria.length) ? '<div class="t-crit"><b>검수 기준</b>' + t.criteria.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '';
+        return '<div class="task ts-' + ss.k + '">' +
+          '<span class="t-ava ava-' + t.assignee + '">' + w.ava + '</span>' +
+          '<div class="t-main">' +
+            '<div class="t-top"><b class="t-title">' + esc(t.title) + '</b>' +
+              '<span class="t-who">' + w.name + ' · ' + esc(BOT_DUTY[t.assignee] || '') + '</span>' +
+              '<span class="t-stat ts-' + ss.k + '">' + ss.t + '</span></div>' +
+            (t.detail ? '<div class="t-detail">' + esc(t.detail) + '</div>' : '') +
+            crit +
+            (t.error ? '<div class="t-err">' + esc(t.error) + '</div>' : '') +
+            '<div class="t-actions">' +
+              '<button type="button" class="t-btn" data-copy-task="' + esc(st.id) + '" data-task="' + esc(t.id) + '">지시 프롬프트 복사</button>' +
+              (canRun ? '<button type="button" class="t-btn primary" data-run-task="' + esc(st.id) + '" data-task="' + esc(t.id) + '">' + runLabel + '</button>' : '') +
+              (t.reportMsgId ? '<button type="button" class="t-btn" data-jump="' + esc(t.reportMsgId) + '">보고 보기</button>' : '') +
+            '</div>' +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+    html += '<div class="sc-foot">' +
+      '<button type="button" class="t-btn" data-rerun-head="' + esc(st.id) + '"' + (isDone ? ' disabled' : '') + '>헤드 다시 분석 (P)</button>' +
+      '<button type="button" class="t-btn primary" data-stack-next="' + esc(st.id) + '"' + (isDone ? ' disabled' : '') + '>' + (isDone ? '✓ 다음 스택 정리됨' : 'PM 다음 스택 정리 (A)') + '</button>' +
+      '</div></div>';
+    return html;
+  }
+
   function messageHTML(m, showRoom) {
     var w = WHO[m.role] || WHO.note;
     if (m.role === 'notice') {
@@ -1021,40 +1771,63 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
         '<button type="button" data-act="settings">설정 열기</button></div>';
     }
     if (m.role === 'bridge') {
-      var br = BRIDGE_APPS[m.bridgeRole] ? m.bridgeRole : 'openai';
+      var br = (WHO[m.bridgeRole] && m.bridgeRole !== 'user') ? m.bridgeRole : 'openai';
       var bw = WHO[br];
-      var bapp = BRIDGE_APPS[br];
+      var bapp = BRIDGE_APPS[br] || bw.tag;
       var saved = !!m.saved;
-      var bmeta = '<div class="meta"><span class="name">' + bw.name + '</span><span class="tag">' + bw.tag + '</span>' +
+      var isHead = m.stage === 'breakdown';
+      var promptTxt = bridgePromptOf(m);
+      var bmeta = '<div class="meta"><span class="name">' + bw.name + '</span><span class="tag">' + bw.tag + '</span>' + stageBadge(m) +
         (showRoom ? '<span class="roomtag">' + esc(roomName(m.room)) + '</span>' : '') +
         '<span class="time">' + fmtTime(m.ts) + '</span>' +
         '<button class="copy" type="button" data-copy-bridge="' + esc(m.id) + '">복사</button></div>';
+      var headTxt = isHead ? (bw.name + ' · 헤드 분석 프롬프트 (P Plan)') : (bw.name + '에게 보낼 보고 프롬프트 (D Do)');
+      var savedX = '<div class="paste"><div class="prow"><span class="tip">' +
+        (isHead ? '분석이 저장돼 태스크가 발행됐어요.' : '보고가 같은 방에 ' + bw.name + ' 보고로 저장됐어요.') + '</span>' +
+        '<button class="btn" type="button" data-open="' + esc(m.id) + '">다시 붙여넣기</button></div></div>';
+      var pasteX = '<div class="paste"><label for="ta-' + esc(m.id) + '">' + bw.name + (isHead ? ' 분석 붙여넣기' : ' 보고 붙여넣기') + '</label>' +
+        '<textarea id="ta-' + esc(m.id) + '" data-draft="' + esc(m.id) + '" placeholder="' + bapp + '에서 받은 ' + (isHead ? '분석(태스크 JSON 포함)' : '보고') + '를 그대로 붙여넣으세요">' + esc(bridgeDraft[m.id] || '') + '</textarea>' +
+        '<div class="prow"><span class="tip">붙여넣고 저장하면 같은 방에 ' + bw.name + (isHead ? ' 분석으로 기록되고 태스크가 발행돼요.' : ' 보고로 쌓여요.') + '</span>' +
+        '<button class="btn primary" type="button" data-save="' + esc(m.id) + '">' + (isHead ? '분석 저장' : '보고 저장') + '</button></div></div>';
       return '<article class="msg ' + br + '" data-id="' + esc(m.id) + '">' +
         '<div class="ava">' + bw.ava + '</div><div class="body" style="max-width:min(100%,720px);width:100%">' + bmeta +
         '<div class="bridge-card ' + br + '">' +
-          '<div class="bhead"><span>' + bw.name + '에게 보낼 프롬프트</span>' +
+          '<div class="bhead"><span>' + headTxt + '</span>' +
             '<button class="mini" type="button" data-copy-bridge="' + esc(m.id) + '">한 번에 복사</button></div>' +
-          '<pre class="scroll">' + esc(m.prompt) + '</pre>' +
-          (saved
-            ? '<div class="paste"><div class="prow"><span class="tip">답변이 같은 방에 ' + bw.name + ' 답변으로 저장됐어요.</span>' +
-              '<button class="btn" type="button" data-open="' + esc(m.id) + '">다시 붙여넣기</button></div></div>'
-            : '<div class="paste"><label for="ta-' + esc(m.id) + '">' + bw.name + ' 답변 붙여넣기</label>' +
-              '<textarea id="ta-' + esc(m.id) + '" data-draft="' + esc(m.id) + '" placeholder="' + bapp + '에서 받은 답변을 그대로 붙여넣으세요">' + esc(bridgeDraft[m.id] || '') + '</textarea>' +
-              '<div class="prow"><span class="tip">붙여넣고 저장하면 같은 방에 ' + bw.name + ' 답변으로 쌓여요.</span>' +
-              '<button class="btn primary" type="button" data-save="' + esc(m.id) + '">답변 저장</button></div></div>') +
+          '<div class="btip">상단에 리워드 점수·평가 규칙 + CONTEXT.md 정본이 자동 주입돼요.</div>' +
+          '<pre class="scroll">' + esc(promptTxt) + '</pre>' +
+          (saved ? savedX : pasteX) +
         '</div></div></article>';
     }
     var cls = m.role + (m.error ? ' error' : '');
+    var stackCard = (m.stage === 'breakdown' && m.stackId) ? stackCardHTML(m.stackId) : '';
+    var nextBar = '';
+    if (m.stage === 'stack' && m.nextOrder) {
+      var st = stackById(m.stackId);
+      var actDone = !!(st && st.actApplied);
+      nextBar = '<div class="nextbar">' +
+        '<button type="button" class="btn" data-act-context="' + esc(m.stackId || '') + '"' + (actDone ? ' disabled' : '') + '>' + (actDone ? '✓ CONTEXT.md 반영됨' : '📄 교훈 CONTEXT.md에 반영') + '</button>' +
+        '<button type="button" class="btn primary" data-start-next="' + esc(m.id) + '"' + (m.used ? ' disabled' : '') + '>' + (m.used ? '✓ 다음 스택 시작됨' : '▶ 다음 스택 시작 (P Plan)') + '</button>' +
+        (m.used ? '' : '<button type="button" class="btn" data-act-and-next="' + esc(m.id) + '">⚡ 반영 + 다음 스택 자동 시작</button>') +
+        '</div>';
+    }
     return '<article class="msg ' + cls + '" data-id="' + esc(m.id) + '">' +
       '<div class="ava">' + w.ava + '</div>' +
       '<div class="body">' + metaHTML(m, showRoom) +
       '<div class="bubble"><div class="md">' + md(m.text) + '</div></div>' +
       sourcesHTML(m) +
+      evalBarHTML(m) +
+      stackCard +
+      nextBar +
       '</div></article>';
   }
 
   function typingHTML() {
     var h = '';
+    if (isPending(state.activeRoom, 'head')) {
+      h += '<div class="msg claude typing"><div class="ava">이</div><div class="body"><div class="bubble">' +
+        '<span class="dots"><i></i><i></i><i></i></span>이음(헤드)이 맥락을 분석해 태스크를 발행 중… (P Plan)</div></div></div>';
+    }
     if (isPending(state.activeRoom, 'claude')) {
       h += '<div class="msg claude typing"><div class="ava">이</div><div class="body"><div class="bubble">' +
         '<span class="dots"><i></i><i></i><i></i></span>이음이 작업 중…</div></div></div>';
@@ -1063,6 +1836,15 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       h += '<div class="msg openai typing"><div class="ava">루</div><div class="body"><div class="bubble">' +
         '<span class="dots"><i></i><i></i><i></i></span>루에가 작업 중…</div></div></div>';
     }
+    (state.stacks || []).forEach(function (st) {
+      if (st.room !== state.activeRoom) return;
+      st.tasks.forEach(function (t) {
+        if (!pending[taskPendingKey(st, t)]) return;
+        var w = WHO[t.assignee] || WHO.note;
+        h += '<div class="msg ' + t.assignee + ' typing"><div class="ava">' + w.ava + '</div><div class="body"><div class="bubble">' +
+          '<span class="dots"><i></i><i></i><i></i></span>' + w.name + '가 "' + esc(t.title.slice(0, 28)) + '" 작업 중… (D Do)</div></div></div>';
+      });
+    });
     return h;
   }
 
@@ -1071,14 +1853,18 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     return '<div class="empty">' +
       '<div class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M2.6 15.2c2.8-4.7 6.1-7 9.4-7s6.6 2.3 9.4 7"/><path d="M2 18.6h20"/><path d="M7 15v3.4M12 12.4v6M17 15v3.4"/></svg></div>' +
-      '<h2>' + (all ? '한 화면에서 넷에게 일을 시켜요' : esc(roomName(state.activeRoom)) + ' 방이 비어 있어요') + '</h2>' +
-      '<p>아래 입력창에서 받을 대상을 고르고 지시하면, 이음·루에·나래·리유의 답이 이 방에 차곡차곡 쌓입니다.</p>' +
+      '<h2>' + (all ? '지시 하나로 PDCA 스택이 쌓여요' : esc(roomName(state.activeRoom)) + ' 방이 비어 있어요') + '</h2>' +
+      '<p>수다·회의 없이 <b>Plan → Do → Check → Act</b>만 한 타임라인에 쌓입니다. 헤드 이음이 CONTEXT.md와 지시를 쪼개면, 워커들이 자동으로 보고를 올려요.</p>' +
       '<div class="steps">' +
-        '<div class="step"><span class="n">1</span><div><b>이음 · 루에 · 나래 · 리유 · 함께 중에 고르기</b><small>함께를 고르면 넷에게 같은 지시가 동시에 가요.</small></div></div>' +
-        '<div class="step"><span class="n">2</span><div><b>지시는 짧아도 돼요</b><small>최근 대화 맥락이 함께 전달돼서 "그거 다시"도 알아들어요.</small></div></div>' +
-        '<div class="step"><span class="n">3</span><div><b>API 키가 없어도 괜찮아요</b><small>루에·나래·리유는 프롬프트 복사 → 답변 붙여넣기로 0원에 기록돼요.</small></div></div>' +
+        '<div class="step"><span class="n p-P">P</span><div><b>Plan · 계획 — 헤드 분석(이음)</b><small>아래 “지시 · P 헤드 분석”을 고르고 맡길 일을 적어요. CONTEXT.md를 읽고 목표·담당 봇·검수 기준(Acceptance Criteria)을 세워 태스크 스택을 만들어요.</small></div></div>' +
+        '<div class="step"><span class="n p-D">D</span><div><b>Do · 실행 — 워커 보고</b><small>루에·이음은 API로 바로 실행, 여울·리유는 원클릭 복사 카드로 보고. 결과물·산출물이 보고 피드에 제출돼요.</small></div></div>' +
+        '<div class="step"><span class="n p-C">C</span><div><b>Check · 검수 — 리워드 평가</b><small>보고마다 검수 기준과 함께 +15 1트 통과 / +10 정본 준수 / +5 빠른 보고 / -10 맥락 누락 / -15 지시 이탈을 원클릭으로 매겨요.</small></div></div>' +
+        '<div class="step"><span class="n p-A">A</span><div><b>Act · 반영 — 다음 스택</b><small>PM 리유가 보고와 리워드를 정리하고, 교훈·확정 사항을 CONTEXT.md에 원클릭으로 누적 반영해 다음 사이클(Plan)을 이어가요.</small></div></div>' +
       '</div>' +
-      (settings.anthropicKey ? '' : '<button class="btn primary" type="button" data-act="settings">이음 API 키 넣기</button>') +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' +
+        '<button class="btn" type="button" data-open-ctx="1">📄 CONTEXT.md 맥락 허브</button>' +
+        (settings.anthropicKey ? '' : '<button class="btn primary" type="button" data-act="settings">이음 API 키 넣기</button>') +
+      '</div>' +
       '</div>';
   }
 
@@ -1089,7 +1875,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     var showRoom = state.activeRoom === 'all';
     var html = '', lastDay = '';
 
-    if (!list.length && !anyPending()) {
+    if (!list.length && !anyPendingVisible()) {
       html = emptyHTML();
     } else {
       list.forEach(function (m) {
@@ -1101,9 +1887,17 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     }
     tl.innerHTML = '<div class="tl-inner">' + html + '</div>';
     if (!keepScroll || nearBottom) tl.scrollTop = tl.scrollHeight;
-    $('#send').disabled = anyPending();
+    $('#send').disabled = blockingPending();
     renderHeader();
     renderHint();
+    renderScoreboard();
+    renderPdca();
+  }
+  function anyPendingVisible() {
+    if (isPending(state.activeRoom, 'head') || isPending(state.activeRoom, 'claude') || isPending(state.activeRoom, 'openai')) return true;
+    return (state.stacks || []).some(function (st) {
+      return st.room === state.activeRoom && st.tasks.some(function (t) { return !!pending[taskPendingKey(st, t)]; });
+    });
   }
 
   /* ---------------- render: composer ---------------- */
@@ -1114,30 +1908,36 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var ph = {
-      claude: '이음에게 지시할 내용을 적어 주세요',
-      openai: settings.openaiKey ? '루에에게 지시할 내용을 적어 주세요' : '루에에게 보낼 지시 (복사 카드가 떠요)',
-      muse: '나래에게 보낼 지시 (복사 카드가 떠요)',
+      order: '지시할 내용을 적어 주세요 (헤드 이음이 분석 → 태스크 자동 분배)',
+      claude: '이음에게 직접 지시할 내용을 적어 주세요',
+      openai: settings.openaiKey ? '루에에게 직접 지시할 내용을 적어 주세요' : '루에에게 보낼 지시 (복사 카드가 떠요)',
+      muse: '여울에게 보낼 지시 (복사 카드가 떠요)',
       riyu: '리유에게 보낼 지시 (복사 카드가 떠요)',
-      both: '이음·루에·나래·리유에게 함께 지시할 내용',
+      both: '이음·리유·루에·여울에게 함께 지시할 내용',
       note: '이 방에 남길 메모'
-    }[activeTarget];
+    }[activeTarget] || '';
     $('#input').placeholder = ph;
   }
   function renderHint() {
     var h = $('#hint'), parts = [];
-    var needClaude = activeTarget === 'claude' || activeTarget === 'both';
     if (activeTarget === 'note') {
-      parts.push('<span>메모는 기록만 남아요 · 이음·루에·나래·리유에게 전달되지 않아요.</span>');
+      parts.push('<span>메모는 기록만 남아요 · 이음·리유·루에·여울에게 전달되지 않아요.</span>');
+    } else if (activeTarget === 'order') {
+      if (settings.anthropicKey.trim()) {
+        parts.push('<span>헤드(이음)가 <b>CONTEXT.md</b>와 지시를 분석해 태스크를 만들고, 루에·이음은 API로 자동 실행 · 여울·리유는 복사 카드로 보고해요.</span>');
+      } else {
+        parts.push('<span>이음 API 키가 없어 <b>헤드 프롬프트 복사 카드</b>로 보내요.</span><button type="button" data-act="settings">키 넣기</button>');
+      }
     } else if (activeTarget === 'muse' || activeTarget === 'riyu') {
-      parts.push('<span>' + targetName(activeTarget) + '에게는 <b>프롬프트 복사 카드</b>로 보내요 · 답변을 붙여넣으면 기록돼요.</span>');
-    } else if (activeTarget === 'openai' && !settings.openaiKey) {
+      parts.push('<span>' + targetName(activeTarget) + '에게는 <b>프롬프트 복사 카드</b>로 보내요 · 보고를 붙여넣으면 기록돼요.</span>');
+    } else if (activeTarget === 'openai' && !settings.openaiKey.trim()) {
       parts.push('<span>OpenAI 키가 없어 <b>복사 카드</b>로 보내요.</span><button type="button" data-act="settings">키 넣기</button>');
-    } else if (needClaude && !settings.anthropicKey) {
+    } else if ((activeTarget === 'claude' || activeTarget === 'both') && !settings.anthropicKey.trim()) {
       parts.push('<span>이음 API 키가 아직 없어요.</span><button type="button" data-act="settings">설정에서 넣기</button>');
-      if (activeTarget === 'both') parts.push('<span>루에·나래·리유는 복사 카드로 가요.</span>');
-    } else if (activeTarget === 'both' && !settings.openaiKey) {
+      if (activeTarget === 'both') parts.push('<span>여울·리유·루에는 복사 카드로 가요.</span>');
+    } else if (activeTarget === 'both' && !settings.openaiKey.trim()) {
       parts.push('<span>루에는 <b>복사 카드</b>로 가요.</span>');
-      parts.push('<span>나래·리유도 복사 카드예요.</span><button type="button" data-act="settings">키 넣기</button>');
+      parts.push('<span>여울·리유도 복사 카드예요.</span><button type="button" data-act="settings">키 넣기</button>');
     } else {
       parts.push('<span class="only-desk">보내기 <span class="kbd">Enter</span> · 줄바꿈 <span class="kbd">Shift</span>+<span class="kbd">Enter</span></span>');
       parts.push('<span class="only-desk">맥락 <b>' + (Number(settings.ctxCount) || 0) + '개</b> 함께 전달</span>');
@@ -1156,7 +1956,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       var who = e.provider === 'claude' ? '이음(Anthropic)' : '루에(OpenAI)';
       if (s === 401) return who + ' API 키가 올바르지 않아요. 설정에서 키를 다시 확인해 주세요.';
       if (s === 403) return who + ' 키에 이 요청 권한이 없어요. 키 권한과 결제 상태를 확인해 주세요.';
-      if (s === 404 || /model/i.test(msg) && s === 400) return '모델명을 찾지 못했어요. 설정에서 모델명을 최신 이름으로 바꿔 주세요.';
+      if (s === 404 || (/model/i.test(msg) && s === 400)) return '모델명을 찾지 못했어요. 설정에서 모델명을 최신 이름으로 바꿔 주세요.';
       if (s === 413) return '보낸 내용이 너무 길어요. 최근 메시지 수를 줄이거나 지시를 나눠 주세요.';
       if (s === 429) return '요청 한도에 걸렸거나 크레딧이 부족해요. 잠시 뒤 다시 시도하거나 ' + who + ' 결제/크레딧을 확인해 주세요.';
       if (s === 529 || s >= 500) return who + ' 쪽이 잠시 혼잡해요. 1~2분 뒤 다시 보내 주세요.';
@@ -1186,11 +1986,12 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     return data;
   }
 
-  function contextText(excludeId) {
+  function contextText(excludeId, roomId, maxChars) {
+    var room = roomId || state.activeRoom;
     var n = Math.max(0, Math.min(40, Number(settings.ctxCount) || 0));
     if (!n) return '';
     var pool = state.messages.filter(function (m) {
-      return m.room === state.activeRoom && m.id !== excludeId &&
+      return m.room === room && m.id !== excludeId &&
         !m.error && (m.role === 'user' || m.role === 'claude' || m.role === 'openai' || m.role === 'muse' || m.role === 'riyu' || m.role === 'note') && m.text;
     }).slice(-n);
     var out = [];
@@ -1201,13 +2002,9 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       out.push(name + ': ' + t);
     });
     var s = out.join('\n\n');
-    if (s.length > MAX_CTX_CHARS) s = s.slice(s.length - MAX_CTX_CHARS);
+    var cap = maxChars || MAX_CTX_CHARS;
+    if (s.length > cap) s = s.slice(s.length - cap);
     return s;
-  }
-
-  function promptFor(toName, text, ctx, room) {
-    var head = '[Bridge · ' + toName + '에게 보내는 작업 지시]\n작업방: ' + roomName(room) + '\n';
-    return head + (ctx ? '\n[최근 대화]\n' + ctx + '\n' : '') + '\n[이번 지시]\n' + text;
   }
 
   /* ---- realtime web search ---- */
@@ -1254,73 +2051,6 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     };
   }
 
-  function openaiInput(text, ctx, room) {
-    return '[' + roomName(room) + ']\n' + (ctx ? '[최근 대화]\n' + ctx + '\n\n' : '') + '[이번 지시]\n' + text;
-  }
-
-  async function antMessages(body) {
-    return postJSON('https://api.anthropic.com/v1/messages', {
-      'content-type': 'application/json',
-      'x-api-key': settings.anthropicKey.trim(),
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
-    }, body, 'claude');
-  }
-
-  async function callClaude(text, ctx, room, useSearch) {
-    var model = (settings.claudeModel || DEFAULT_SET.claudeModel).trim();
-    var want = useSearch !== false && searchEnabled();
-    var body = {
-      model: model,
-      max_tokens: 4096,
-      system: SYS_CLAUDE,
-      messages: [{ role: 'user', content: '[' + roomName(room) + ']\n' + (ctx ? '[최근 대화]\n' + ctx + '\n\n' : '') + '[이번 지시]\n' + text }]
-    };
-    if (want) body.tools = [CLAUDE_SEARCH_TOOL];
-    var skipped = false, data;
-    try {
-      data = await antMessages(body);
-    } catch (e) {
-      // 모델/조직이 웹 검색을 지원하지 않는 경우: 검색 없이 한 번 더
-      if (want && e && e.status === 400 && /(web.?search|tool|unsupported|not supported)/i.test(String(e.msg || ''))) {
-        delete body.tools;
-        skipped = true;
-        data = await antMessages(body);
-      } else { throw e; }
-    }
-    // 서버 도구 루프가 길어지면 pause_turn으로 중간에 멈출 수 있어요 → 이어서 요청
-    var guard = 0;
-    while (data && data.stop_reason === 'pause_turn' && guard < 2) {
-      body.messages.push({ role: 'assistant', content: data.content });
-      data = await antMessages(body);
-      guard++;
-    }
-    var r = parseClaude(data, model);
-    r.searchSkipped = skipped;
-    return r;
-  }
-
-  async function chatOpenAI(text, ctx, room) {
-    var model = (settings.openaiModel || DEFAULT_SET.openaiModel).trim();
-    var body = {
-      model: model,
-      messages: [
-        { role: 'system', content: SYS_GPT },
-        { role: 'user', content: openaiInput(text, ctx, room) }
-      ]
-    };
-    var data = await postJSON('https://api.openai.com/v1/chat/completions', {
-      'content-type': 'application/json',
-      'authorization': 'Bearer ' + settings.openaiKey.trim()
-    }, body, 'openai');
-    var out = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-    return {
-      text: (out || '(빈 응답)').trim(), model: data.model || model,
-      truncated: data.choices && data.choices[0] && data.choices[0].finish_reason === 'length',
-      sources: [], searchCount: 0, sourceFallback: false
-    };
-  }
-
   function parseOpenAIResponses(data, model) {
     var texts = [], cited = [], searches = 0;
     (data.output || []).forEach(function (it) {
@@ -1346,14 +2076,70 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     };
   }
 
-  async function callOpenAI(text, ctx, room, useSearch) {
-    var want = useSearch !== false && searchEnabled();
-    if (!want) return chatOpenAI(text, ctx, room);
+  async function antMessages(body) {
+    return postJSON('https://api.anthropic.com/v1/messages', {
+      'content-type': 'application/json',
+      'x-api-key': settings.anthropicKey.trim(),
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    }, body, 'claude');
+  }
+
+  async function callClaudeRaw(system, userText, wantSearch) {
+    var model = (settings.claudeModel || DEFAULT_SET.claudeModel).trim();
+    var want = wantSearch !== false && searchEnabled();
+    var body = { model: model, max_tokens: 4096, system: system, messages: [{ role: 'user', content: userText }] };
+    if (want) body.tools = [CLAUDE_SEARCH_TOOL];
+    var skipped = false, data;
+    try {
+      data = await antMessages(body);
+    } catch (e) {
+      if (want && e && e.status === 400 && /(web.?search|tool|unsupported|not supported)/i.test(String(e.msg || ''))) {
+        delete body.tools;
+        skipped = true;
+        data = await antMessages(body);
+      } else { throw e; }
+    }
+    var guard = 0;
+    while (data && data.stop_reason === 'pause_turn' && guard < 2) {
+      body.messages.push({ role: 'assistant', content: data.content });
+      data = await antMessages(body);
+      guard++;
+    }
+    var r = parseClaude(data, model);
+    r.searchSkipped = skipped;
+    return r;
+  }
+
+  async function callOpenAIChat(system, userText) {
     var model = (settings.openaiModel || DEFAULT_SET.openaiModel).trim();
     var body = {
       model: model,
-      instructions: SYS_GPT,
-      input: openaiInput(text, ctx, room),
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: userText }
+      ]
+    };
+    var data = await postJSON('https://api.openai.com/v1/chat/completions', {
+      'content-type': 'application/json',
+      'authorization': 'Bearer ' + settings.openaiKey.trim()
+    }, body, 'openai');
+    var out = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    return {
+      text: (out || '(빈 응답)').trim(), model: data.model || model,
+      truncated: data.choices && data.choices[0] && data.choices[0].finish_reason === 'length',
+      sources: [], searchCount: 0, sourceFallback: false
+    };
+  }
+
+  async function callOpenAIRaw(system, userText, wantSearch) {
+    var want = wantSearch !== false && searchEnabled();
+    if (!want) return callOpenAIChat(system, userText);
+    var model = (settings.openaiModel || DEFAULT_SET.openaiModel).trim();
+    var body = {
+      model: model,
+      instructions: system,
+      input: userText,
       tools: [{ type: 'web_search' }]
     };
     try {
@@ -1363,9 +2149,8 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       }, body, 'openai');
       return parseOpenAIResponses(data, model);
     } catch (e) {
-      // 모델이 Responses API의 web_search를 지원하지 않으면 기존 채팅 호출로
       if (e && e.status === 400 && /(web.?search|tool|unsupported|not supported)/i.test(String(e.msg || ''))) {
-        var r = await chatOpenAI(text, ctx, room);
+        var r = await callOpenAIChat(system, userText);
         r.searchSkipped = true;
         return r;
       }
@@ -1373,15 +2158,118 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     }
   }
 
-  /* ---------------- sending ---------------- */
-  function addMessage(o) {
-    var m = Object.assign({ id: uid(), ts: Date.now(), room: state.activeRoom }, o);
-    state.messages.push(m);
-    saveState();
-    pushSheet(m);
-    return m;
+  async function callClaudeDirect(text, ctx, room) {
+    var userText = '[' + roomName(room) + ']\n' + (ctx ? '[최근 대화]\n' + ctx + '\n\n' : '') + '[이번 지시]\n' + text;
+    return callClaudeRaw(composeSystem('claude', 'direct'), userText, true);
+  }
+  async function callOpenAIDirect(text, ctx, room) {
+    var userText = '[' + roomName(room) + ']\n' + (ctx ? '[최근 대화]\n' + ctx + '\n\n' : '') + '[이번 지시]\n' + text;
+    return callOpenAIRaw(composeSystem('openai', 'direct'), userText, true);
   }
 
+  /* ---------------- breakdown JSON parsing ---------------- */
+  function tryParseJSONObject(s) {
+    try { var o = JSON.parse(s); return (o && typeof o === 'object') ? o : null; } catch (e) { return null; }
+  }
+  function findJSONCandidates(text) {
+    var t = String(text || ''), out = [];
+    var fenceRe = /```(?:json|JSON)?\s*([\s\S]*?)```/g, m;
+    while ((m = fenceRe.exec(t))) {
+      var c = m[1].trim();
+      if (c.indexOf('{') >= 0 || c.indexOf('[') >= 0) out.push(c);
+    }
+    var depth = 0, start = -1, inStr = false, escp = false, i, ch;
+    for (i = 0; i < t.length; i++) {
+      ch = t[i];
+      if (inStr) {
+        if (escp) escp = false;
+        else if (ch === '\\') escp = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') { inStr = true; continue; }
+      if (ch === '{') { if (depth === 0) start = i; depth++; }
+      else if (ch === '}') {
+        if (depth > 0) {
+          depth--;
+          if (depth === 0 && start >= 0) { out.push(t.slice(start, i + 1)); start = -1; }
+        }
+      }
+    }
+    return out;
+  }
+  function extractBreakdownJSON(text) {
+    var cands = findJSONCandidates(text);
+    for (var i = 0; i < cands.length; i++) {
+      var o = tryParseJSONObject(cands[i]);
+      if (!o) o = tryParseJSONObject(cands[i].replace(/,\s*([}\]])/g, '$1'));
+      if (o && (Array.isArray(o.tasks) || typeof o.summary === 'string' || Array.isArray(o))) {
+        if (Array.isArray(o)) o = { summary: '', tasks: o, next: '' };
+        return o;
+      }
+    }
+    return null;
+  }
+  function normalizeAssignee(a) {
+    var s = String(a || '').toLowerCase().trim();
+    if (/openai|gpt|chatgpt|루에|sol|astra/.test(s)) return 'openai';
+    if (/muse|여울|sns|trend/.test(s)) return 'muse';
+    if (/riyu|pickle|리유|pm|총괄|실행|외부/.test(s)) return 'riyu';
+    if (/claude|이음|제작|편집/.test(s)) return 'claude';
+    return 'claude';
+  }
+  function normCriteria(raw) {
+    var arr = [];
+    if (Array.isArray(raw)) arr = raw.slice();
+    else if (typeof raw === 'string') arr = raw.split(/\n|;|・|\|/g);
+    else if (raw != null) arr = [String(raw)];
+    var out = [];
+    arr.forEach(function (c) {
+      var t = String(c == null ? '' : c).replace(/^[\s\-*•\d.)]+/, '').trim();
+      if (t) out.push(t.slice(0, 200));
+    });
+    return out.slice(0, 5);
+  }
+  function normTasks(raw) {
+    var arr = Array.isArray(raw) ? raw : [];
+    var out = [];
+    arr.slice(0, MAX_TASKS).forEach(function (t, i) {
+      if (typeof t === 'string') t = { title: t, prompt: t };
+      if (!t || typeof t !== 'object') return;
+      var title = String(t.title || t.name || ('태스크 ' + (i + 1))).trim().slice(0, 140);
+      var detail = String(t.detail || t.desc || t.description || '').trim();
+      var prompt = String(t.prompt || t.instruction || detail || title).trim();
+      var deliverable = String(t.deliverable || t.output || '').trim();
+      out.push({
+        id: 'tk' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5),
+        title: title,
+        assignee: normalizeAssignee(t.assignee || t.bot || t.owner || t.to),
+        detail: detail,
+        prompt: prompt.slice(0, 4000),
+        deliverable: deliverable,
+        criteria: normCriteria(t.criteria || t.criteria_list || t.acceptance || t.acceptance_criteria || t.check),
+        status: 'queued', reportMsgId: '', bridgeMsgId: '', error: ''
+      });
+    });
+    return out;
+  }
+  function parseBreakdown(text) {
+    var raw = String(text || '');
+    var obj = extractBreakdownJSON(raw);
+    if (!obj) {
+      return { summary: raw.trim() || '(빈 응답)', human: '', tasks: [], next: '', act: '', parseFailed: true };
+    }
+    var human = raw.replace(/```(?:json|JSON)?\s*[\s\S]*?```/g, '').trim();
+    if (human === raw.trim()) human = '';
+    var summary = String(obj.summary || '').trim();
+    var tasks = normTasks(obj.tasks);
+    var next = String(obj.next || obj.nextStack || obj.next_stack || '').trim();
+    var act = String(obj.act || obj.lesson || obj.lessons || '').trim();
+    if (!summary) summary = human.split('\n').filter(function (l) { return l.trim(); }).slice(0, 2).join(' ') || '헤드 분석 완료';
+    return { summary: summary, human: human, tasks: tasks, next: next, act: act, parseFailed: tasks.length === 0 };
+  }
+
+  /* ---------------- pipeline ---------------- */
   function replyMeta(r) {
     return {
       model: r.model,
@@ -1393,13 +2281,345 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   function searchSkipNote(room) {
     addMessage({ room: room, role: 'notice', text: '이 모델이 실시간 웹 검색을 지원하지 않아 검색 없이 답했어요. 설정에서 다른 모델을 고르거나 웹 검색을 꺼 두세요.' });
   }
+  function hasBotApi(bot) {
+    if (bot === 'openai') return !!settings.openaiKey.trim();
+    if (bot === 'claude') return !!settings.anthropicKey.trim();
+    return false;
+  }
+  function taskPendingKey(stack, task) { return stack.room + '|task:' + task.id; }
 
-  async function runClaude(text, ctx, room) {
+  function addMessage(o) {
+    var m = Object.assign({ id: uid(), ts: Date.now(), room: state.activeRoom }, o);
+    state.messages.push(m);
+    saveState();
+    pushSheet(m);
+    return m;
+  }
+
+  function createHeadBridgeCard(order, room) {
+    return addMessage({
+      room: room, role: 'bridge', bridgeRole: 'claude', stage: 'breakdown',
+      orderMsgId: order.id, headOrderText: order.text,
+      prompt: buildHeadPrompt(order.text, room), saved: false, target: 'order', text: ''
+    });
+  }
+
+  async function runPipeline(orderMsg, room) {
+    pending[room + '|head'] = true; renderTimeline();
+    try {
+      var r = await callClaudeRaw(composeSystem('claude', 'head'), headUserText(orderMsg, room), false);
+      var parsed = parseBreakdown(r.text);
+      createStackFromParsed(orderMsg, room, parsed, { model: r.model, raw: r.text });
+    } catch (e) {
+      addMessage({ room: room, role: 'claude', stage: 'breakdown', text: '⚠️ 헤드 분석 실패: ' + friendly(e), error: true });
+    } finally {
+      delete pending[room + '|head'];
+      renderTimeline(true);
+    }
+  }
+
+  function createStackFromParsed(order, room, parsed, meta) {
+    var stack = {
+      id: uid(), ts: Date.now(), room: room,
+      orderMsgId: order.id || '', orderText: order.text || '',
+      next: parsed.next || '', act: parsed.act || '', status: 'running', breakdownMsgId: '',
+      actApplied: false, actAt: 0, tasks: parsed.tasks || []
+    };
+    state.stacks.push(stack);
+    var btext = parsed.summary || '';
+    if (parsed.human && parsed.human !== parsed.summary) btext += '\n\n' + parsed.human;
+    var bm = addMessage({
+      room: room, role: 'claude', stage: 'breakdown', text: btext || '헤드 분석 완료',
+      stackId: stack.id, model: (meta && meta.model) || '', parseFailed: !!parsed.parseFailed
+    });
+    stack.breakdownMsgId = bm.id;
+    if (parsed.parseFailed) {
+      addMessage({ room: room, role: 'notice', text: '헤드 분석에서 태스크 JSON을 읽지 못했어요. 스택 카드의 "헤드 다시 분석 (P)"을 누르거나, 지시를 조금 더 구체적으로 다시 보내 주세요.' });
+    }
+    saveState();
+    renderTimeline();
+    if (stack.tasks.length) dispatchStack(stack);
+    return stack;
+  }
+
+  async function rerunHead(stackId) {
+    var st = stackById(stackId);
+    if (!st) return;
+    if (!settings.anthropicKey.trim()) { toast('이음(Anthropic) API 키가 필요해요.'); return; }
+    if (isPending(st.room, 'head')) { toast('이미 헤드 분석 중이에요.'); return; }
+    pending[st.room + '|head'] = true; renderTimeline(true);
+    try {
+      var r = await callClaudeRaw(composeSystem('claude', 'head'), headUserText({ id: st.orderMsgId, text: st.orderText }, st.room), false);
+      var parsed = parseBreakdown(r.text);
+      var bm = msgById(st.breakdownMsgId);
+      var btext = parsed.summary || '';
+      if (parsed.human && parsed.human !== parsed.summary) btext += '\n\n' + parsed.human;
+      if (bm) { bm.text = btext || '헤드 분석 완료'; bm.model = r.model; bm.parseFailed = !!parsed.parseFailed; bm.ts = Date.now(); }
+      st.tasks = parsed.tasks;
+      st.next = parsed.next || st.next;
+      st.act = parsed.act || st.act;
+      st.status = 'running';
+      if (parsed.parseFailed) addMessage({ room: st.room, role: 'notice', text: '헤드 분석에서 태스크 JSON을 다시 읽지 못했어요.' });
+      saveState(); renderTimeline();
+      if (st.tasks.length) dispatchStack(st);
+    } catch (e) {
+      addMessage({ room: st.room, role: 'notice', text: '헤드 재분석 실패: ' + friendly(e) });
+      renderTimeline(true);
+    } finally {
+      delete pending[st.room + '|head'];
+      renderTimeline(true);
+    }
+  }
+
+  function createTaskBridgeCard(stack, task) {
+    if (task.bridgeMsgId) {
+      var old = msgById(task.bridgeMsgId);
+      if (old) { old.saved = false; task.status = 'waiting'; saveState(); return old; }
+    }
+    var bm = addMessage({
+      room: stack.room, role: 'bridge', bridgeRole: task.assignee, stage: 'report',
+      stackId: stack.id, taskId: task.id, prompt: buildWorkerPrompt(task, stack),
+      saved: false, target: task.assignee, text: ''
+    });
+    task.bridgeMsgId = bm.id;
+    task.status = 'waiting';
+    saveState();
+    return bm;
+  }
+
+  function dispatchStack(stack) {
+    var jobs = [];
+    stack.tasks.forEach(function (task) {
+      if (task.status !== 'queued') return;
+      if (hasBotApi(task.assignee)) {
+        if (task.assignee === 'openai') jobs.push(runTaskOpenAI(stack, task));
+        else if (task.assignee === 'claude') jobs.push(runTaskClaude(stack, task));
+      } else {
+        createTaskBridgeCard(stack, task);
+      }
+    });
+    renderTimeline(true);
+    if (jobs.length) Promise.allSettled(jobs).then(function () { renderTimeline(true); });
+  }
+
+  async function runTaskOpenAI(stack, task) {
+    task.status = 'running'; task.error = '';
+    pending[taskPendingKey(stack, task)] = true;
+    saveState(); renderTimeline(true);
+    try {
+      var r = await callOpenAIRaw(composeSystem('openai', 'worker'), workerUserText(task, stack), true);
+      var m = addMessage(Object.assign({
+        room: stack.room, role: 'openai', stage: 'report', stackId: stack.id, taskId: task.id,
+        text: r.text + (r.truncated ? '\n\n_응답이 길어 잘렸어요._' : '')
+      }, replyMeta(r)));
+      task.status = 'reported'; task.reportMsgId = m.id;
+      if (r.searchSkipped) searchSkipNote(stack.room);
+    } catch (e) {
+      task.status = 'failed'; task.error = friendly(e);
+      addMessage({ room: stack.room, role: 'openai', stage: 'report', stackId: stack.id, taskId: task.id, text: '⚠️ ' + task.error, error: true });
+    } finally {
+      delete pending[taskPendingKey(stack, task)];
+      saveState(); renderTimeline(true);
+    }
+  }
+
+  async function runTaskClaude(stack, task) {
+    task.status = 'running'; task.error = '';
+    pending[taskPendingKey(stack, task)] = true;
+    saveState(); renderTimeline(true);
+    try {
+      var r = await callClaudeRaw(composeSystem('claude', 'worker'), workerUserText(task, stack), true);
+      var m = addMessage(Object.assign({
+        room: stack.room, role: 'claude', stage: 'report', stackId: stack.id, taskId: task.id,
+        text: r.text + (r.truncated ? '\n\n_응답이 길어 잘렸어요. "이어서"라고 보내면 이어서 써요._' : '')
+      }, replyMeta(r)));
+      task.status = 'reported'; task.reportMsgId = m.id;
+      if (r.searchSkipped) searchSkipNote(stack.room);
+    } catch (e) {
+      task.status = 'failed'; task.error = friendly(e);
+      addMessage({ room: stack.room, role: 'claude', stage: 'report', stackId: stack.id, taskId: task.id, text: '⚠️ ' + task.error, error: true });
+    } finally {
+      delete pending[taskPendingKey(stack, task)];
+      saveState(); renderTimeline(true);
+    }
+  }
+
+  function runTaskNow(stackId, taskId) {
+    var st = stackById(stackId);
+    var tk = st && taskById(st, taskId);
+    if (!st || !tk) return;
+    if (pending[taskPendingKey(st, tk)]) { toast('이미 작업 중이에요.'); return; }
+    if (hasBotApi(tk.assignee)) {
+      if (tk.assignee === 'openai') runTaskOpenAI(st, tk);
+      else runTaskClaude(st, tk);
+      return;
+    }
+    var card = createTaskBridgeCard(st, tk);
+    renderTimeline(true);
+    setTimeout(function () {
+      var el = document.querySelector('#timeline [data-id="' + card.id + '"]');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+    toast(WHO[tk.assignee].name + '에게 보낼 프롬프트 카드를 준비했어요.');
+  }
+
+  function copyTaskPrompt(stackId, taskId) {
+    var st = stackById(stackId);
+    var tk = st && taskById(st, taskId);
+    if (!st || !tk) return;
+    copyText(buildWorkerPrompt(tk, st)).then(function (ok) {
+      toast(ok ? WHO[tk.assignee].name + '에게 보낼 프롬프트를 복사했어요. (리워드 · CONTEXT.md · 검수 기준 포함)' : '복사하지 못했어요.');
+    });
+  }
+
+  function actSummaryFor(st) {
+    var lines = [];
+    lines.push('---');
+    lines.push('');
+    lines.push('### Act 누적 반영 · ' + new Date().toLocaleString('ko-KR'));
+    lines.push('- 스택 원 지시: ' + oneLine(st.orderText, 180));
+    st.tasks.forEach(function (t) {
+      var w = WHO[t.assignee] || WHO.note;
+      if (t.reportMsgId) {
+        var rep = msgById(t.reportMsgId);
+        var evals = evalsFor(t.reportMsgId);
+        var delta = evals.reduce(function (a, e) { return a + e.delta; }, 0);
+        lines.push('- [' + t.title + ' · ' + w.name + '] 결과: ' + oneLine((rep && rep.text) || '', 240) +
+          (evals.length ? ' · 리워드 ' + (delta > 0 ? '+' : '') + delta + ' (' + evals.map(function (e) { return e.label; }).join(', ') + ')' : ' · 검수 전'));
+      } else {
+        lines.push('- [' + t.title + ' · ' + w.name + '] 보고 전 (' + (taskStatus(t).t) + ')');
+      }
+      if (t.criteria && t.criteria.length) lines.push('  - 검수 기준: ' + t.criteria.join(' / '));
+    });
+    if (st.act) lines.push('- 확정·교훈: ' + st.act);
+    lines.push('- 다음 스택: ' + (st.next || '보고 기반 후속 작업'));
+    return lines.join('\n');
+  }
+
+  function actToContext(stackId) {
+    var st = stackById(stackId);
+    if (!st) return false;
+    if (st.actApplied) { toast('이미 CONTEXT.md에 반영했어요.'); return true; }
+    if (!st.tasks.some(function (t) { return t.reportMsgId; })) { toast('반영할 보고가 아직 없어요.'); return false; }
+    var block = actSummaryFor(st);
+    var base = String(context.text || '').replace(/\s+$/, '');
+    var next = base + '\n' + block + '\n';
+    if (next.length > 90000) next = next.slice(0, 90000) + '\n…(이하 생략)';
+    context.text = next;
+    context.custom = true;
+    context.filename = 'CONTEXT.md';
+    context.updatedAt = Date.now();
+    saveContextLS();
+    st.actApplied = true;
+    st.actAt = Date.now();
+    saveState();
+    renderContextStatus();
+    renderTimeline(true);
+    toast('A · 교훈·확정 사항을 CONTEXT.md에 누적 반영했어요. 다음 프롬프트부터 주입돼요.');
+    return true;
+  }
+
+  function createNextStack(stackId) {
+    var st = stackById(stackId);
+    if (!st) return;
+    var oldStackMsg = state.messages.filter(function (m) { return m.stackId === st.id && m.stage === 'stack' && m.role === 'riyu'; })[0];
+    if (oldStackMsg) { toast('이미 다음 스택을 정리했어요.'); return; }
+    var reported = st.tasks.filter(function (t) { return t.reportMsgId; });
+    if (!reported.length) { toast('아직 보고가 없어요. 보고가 쌓인 뒤에 다음 스택을 정리할 수 있어요.'); return; }
+    var lines = [];
+    lines.push('[PM 총괄] **스택 정리 (A · Act)** · ' + roomName(st.room));
+    lines.push('');
+    lines.push('**원 지시**: ' + oneLine(st.orderText, 160));
+    lines.push('');
+    lines.push('**보고 현황 (' + reported.length + '/' + st.tasks.length + ')**');
+    st.tasks.forEach(function (t) {
+      var w = WHO[t.assignee] || WHO.note;
+      var rep = t.reportMsgId ? msgById(t.reportMsgId) : null;
+      var evals = t.reportMsgId ? evalsFor(t.reportMsgId) : [];
+      var delta = evals.reduce(function (a, e) { return a + e.delta; }, 0);
+      var deltaTxt = evals.length ? (' · 리워드 ' + (delta > 0 ? '+' : '') + delta + ' (' + evals.map(function (e) { return e.label; }).join(', ') + ')') : (t.reportMsgId ? ' · 검수 전' : '');
+      var icon = t.reportMsgId ? '✅' : (t.status === 'running' ? '⏳' : (t.status === 'waiting' ? '📋' : '⬜'));
+      var line = '- ' + icon + ' **' + t.title + '** — ' + w.name + deltaTxt;
+      if (rep && rep.text) line += '\n  > ' + oneLine(rep.text, 140);
+      lines.push(line);
+    });
+    var pendingT = st.tasks.filter(function (t) { return !t.reportMsgId; });
+    if (pendingT.length) lines.push('\n**남은 태스크**: ' + pendingT.map(function (t) { return t.title + '(' + WHO[t.assignee].name + ')'; }).join(', '));
+    var repIds = {};
+    reported.forEach(function (t) { repIds[t.reportMsgId] = true; });
+    var perBot = [];
+    BOTS.forEach(function (b) {
+      var sum = 0, cnt = 0;
+      (state.rewards[b].log || []).forEach(function (e) { if (e.msgId && repIds[e.msgId]) { sum += e.delta; cnt++; } });
+      if (cnt) perBot.push(WHO[b].name + ' ' + (sum > 0 ? '+' : '') + sum);
+    });
+    if (perBot.length) lines.push('\n**이번 스택 리워드**: ' + perBot.join(' · '));
+    lines.push('\n**다음 스택 제안**: ' + (st.next || '보고에서 나온 확인 필요·후속 작업을 중심으로 이어갑니다.'));
+    if (st.act) lines.push('**Act 반영 제안**: ' + st.act);
+
+    var nextOrder = '이전 스택(' + oneLine(st.orderText, 80) + ')의 보고와 리워드를 반영해 다음 스택을 진행해 주세요.\n' +
+      '- 다음 스택 목표: ' + (st.next || '보고에서 나온 후속 작업') + '\n' +
+      (st.act ? '- CONTEXT.md에 반영할 교훈·확정: ' + st.act + '\n' : '') +
+      '- 참고 보고: ' + reported.map(function (t) { return t.title + '(' + WHO[t.assignee].name + ')'; }).join(', ') +
+      (pendingT.length ? '\n- 아직 보고 전인 태스크: ' + pendingT.map(function (t) { return t.title; }).join(', ') : '');
+
+    addMessage({ room: st.room, role: 'riyu', stage: 'stack', stackId: st.id, text: lines.join('\n'), nextOrder: nextOrder });
+    st.status = 'done';
+    saveState(); renderTimeline();
+    toast('PM(리유)이 다음 스택을 정리했어요. 교훈을 CONTEXT.md에 반영하거나 다음 스택을 시작하세요.');
+  }
+
+  function startNextStack(msgId) {
+    var m = msgById(msgId);
+    if (!m) return;
+    if (m.used) { toast('이미 시작한 스택이에요.'); return; }
+    if (blockingPending()) { toast('진행 중인 작업이 끝난 뒤에 시작해 주세요.'); return; }
+    var text = m.nextOrder || '';
+    if (!text) return;
+    m.used = true; saveState();
+    var room = m.room;
+    if (state.activeRoom !== room) { state.activeRoom = room; saveState(); renderRooms(); }
+    var order = addMessage({ room: room, role: 'riyu', stage: 'order', target: 'order', text: text, fromStack: m.stackId || '' });
+    renderTimeline();
+    if (settings.anthropicKey.trim()) {
+      runPipeline(order, room);
+    } else {
+      createHeadBridgeCard(order, room);
+      addMessage({ room: room, role: 'notice', text: '이음 API 키가 없어서 헤드 분석을 복사 카드로 보내요. 붙여넣은 분석을 저장하면 태스크가 자동 발행돼요.' });
+      renderTimeline(true);
+    }
+  }
+
+  function actAndNext(msgId) {
+    var m = msgById(msgId);
+    if (!m) return;
+    if (m.used) { toast('이미 시작한 스택이에요.'); return; }
+    var st = stackById(m.stackId);
+    var ok = true;
+    if (st && !st.actApplied) ok = actToContext(st.id);
+    if (!ok) return;
+    startNextStack(msgId);
+  }
+
+  function applyPresetReward(msgId, delta, label) {
+    var m = msgById(msgId);
+    if (!m || BOTS.indexOf(m.role) < 0) return;
+    var dup = evalsFor(msgId).some(function (e) { return e.bot === m.role && e.delta === delta && e.label === label; });
+    if (dup) { toast('이미 같은 평가를 매겼어요. 다르게 주려면 "직접 가감"을 눌러 주세요.'); return; }
+    addReward(m.role, delta, label, msgId);
+    var r = state.rewards[m.role], g = gradeOf(r.score);
+    renderTimeline(true);
+    toast(WHO[m.role].name + ' ' + (delta > 0 ? '+' : '') + delta + ' · ' + label + ' → ' + r.score + '점 (' + g.g + ')');
+    if ($('#rewardDlg').open) renderRewards();
+  }
+
+  /* ---------------- direct runners & send ---------------- */
+  async function runClaudeDirect(text, ctx, room) {
     pending[room + '|claude'] = true; renderTimeline();
     try {
-      var r = await callClaude(text, ctx, room);
+      var r = await callClaudeDirect(text, ctx, room);
       addMessage(Object.assign({
-        room: room, role: 'claude',
+        room: room, role: 'claude', stage: 'report',
         text: r.text + (r.truncated ? '\n\n_응답이 길어 잘렸어요. "이어서"라고 보내면 이어서 써요._' : '')
       }, replyMeta(r)));
       if (r.searchSkipped) searchSkipNote(room);
@@ -1410,12 +2630,12 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     }
   }
 
-  async function runOpenAI(text, ctx, room) {
+  async function runOpenAIDirect(text, ctx, room) {
     pending[room + '|openai'] = true; renderTimeline();
     try {
-      var r = await callOpenAI(text, ctx, room);
+      var r = await callOpenAIDirect(text, ctx, room);
       addMessage(Object.assign({
-        room: room, role: 'openai',
+        room: room, role: 'openai', stage: 'report',
         text: r.text + (r.truncated ? '\n\n_응답이 길어 잘렸어요._' : '')
       }, replyMeta(r)));
       if (r.searchSkipped) searchSkipNote(room);
@@ -1430,7 +2650,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     var input = $('#input');
     var text = input.value.trim();
     if (!text) { input.focus(); return; }
-    if (anyPending()) { toast('아직 답을 기다리는 중이에요.'); return; }
+    if (blockingPending()) { toast('아직 답을 기다리는 중이에요.'); return; }
 
     var room = state.activeRoom;
     var target = activeTarget;
@@ -1442,15 +2662,27 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       return;
     }
 
-    var ctx = contextText(null);
-    addMessage({ room: room, role: 'user', text: text, target: target });
+    if (target === 'order') {
+      var order = addMessage({ room: room, role: 'user', stage: 'order', text: text, target: 'order' });
+      renderTimeline();
+      if (settings.anthropicKey.trim()) {
+        await runPipeline(order, room);
+      } else {
+        createHeadBridgeCard(order, room);
+        addMessage({ room: room, role: 'notice', text: '이음 API 키가 없어서 헤드 분석을 복사 카드로 보내요. 붙여넣은 분석을 저장하면 태스크가 자동 발행돼요.' });
+        renderTimeline(true);
+      }
+      $('#input').focus();
+      return;
+    }
+
+    var ctx = contextText(null, room);
+    addMessage({ room: room, role: 'user', stage: 'order', text: text, target: target });
     renderTimeline();
 
     var jobs = [];
     var wantClaude = target === 'claude' || target === 'both';
     var wantOpenai = target === 'openai' || target === 'both';
-
-    // 브리지 카드로 보낼 대상: 나래·리유는 항상, 루에는 API 키가 없을 때
     var cards = [];
     if (wantOpenai && !settings.openaiKey.trim()) cards.push('openai');
     if (target === 'muse' || target === 'both') cards.push('muse');
@@ -1460,15 +2692,15 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       if (!settings.anthropicKey.trim()) {
         addMessage({ room: room, role: 'notice', text: '이음 API 키가 아직 없어서 이음에게는 보내지 못했어요.' });
       } else {
-        jobs.push(runClaude(text, ctx, room));
+        jobs.push(runClaudeDirect(text, ctx, room));
       }
     }
-    if (wantOpenai && settings.openaiKey.trim()) jobs.push(runOpenAI(text, ctx, room));
+    if (wantOpenai && settings.openaiKey.trim()) jobs.push(runOpenAIDirect(text, ctx, room));
 
     cards.forEach(function (t) {
       addMessage({
-        room: room, role: 'bridge', text: '', bridgeRole: t, target: t,
-        prompt: promptFor(targetName(t), text, ctx, room), saved: false
+        room: room, role: 'bridge', text: '', bridgeRole: t, target: t, stage: 'report',
+        directText: text, prompt: directBridgePrompt(t, text, room, null), saved: false
       });
     });
     renderTimeline();
@@ -1536,12 +2768,13 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
           state.rooms.push({ id: String(it.room || uid()), name: String(it.roomName || '가져온 방') });
         }
         var isBridge = it.role === 'bridge';
-        var brRole = BRIDGE_APPS[it.target] ? it.target : 'openai';
+        var brRole = (it.target === 'claude' || it.target === 'openai' || it.target === 'muse' || it.target === 'riyu') ? it.target : 'openai';
         state.messages.push({
           id: String(it.id), ts: Number(it.ts) || Date.now(), room: String(it.room || 'all'),
           role: isBridge ? 'bridge' : (['user', 'claude', 'openai', 'muse', 'riyu', 'note'].indexOf(it.role) >= 0 ? it.role : 'note'),
           text: isBridge ? '' : String(it.text || ''), prompt: isBridge ? String(it.text || '') : '',
           bridgeRole: isBridge ? brRole : '',
+          stage: isBridge ? 'report' : '',
           target: it.target || '', fromSheet: true
         });
         byId[it.id] = true; added++;
@@ -1554,7 +2787,6 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   }
 
   /* ---------------- theme ---------------- */
-  function resolveTheme() { return settings.theme === 'auto' ? 'auto' : settings.theme; }
   function applyTheme() {
     var pref = settings.theme || 'auto';
     var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -1581,6 +2813,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     dlgTheme = settings.theme || 'auto';
     applyTheme();
     syncIdle();
+    renderContextStatus();
     $('#settingsDlg').showModal();
   }
   function readSettingsForm() {
@@ -1597,16 +2830,103 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     saveSettings();
     applyTheme();
     renderTargets(); renderHint();
+    renderContextStatus();
+  }
+
+  /* ---------------- rewards dialog ---------------- */
+  function renderRewards() {
+    var body = $('#rewardBody'); if (!body) return;
+    var logs = [];
+    BOTS.forEach(function (b) { (state.rewards[b].log || []).forEach(function (e) { logs.push(Object.assign({ bot: b }, e)); }); });
+    logs.sort(function (a, b) { return b.ts - a.ts; });
+    var cards = BOTS.map(function (b) {
+      var r = state.rewards[b], g = gradeOf(r.score), w = WHO[b];
+      var recent = (r.log || []).slice(-5).reverse();
+      return '<div class="rw-card">' +
+        '<div class="rw-top"><span class="t-ava ava-' + b + '">' + w.ava + '</span>' +
+          '<div><b>' + w.name + '</b> <span class="tag">' + w.tag + '</span><small>' + esc(BOT_DUTY[b]) + '</small></div>' +
+          '<span class="rw-grade g-' + g.key + '">' + g.g + '</span></div>' +
+        '<div class="rw-score"><b>' + r.score + '</b><span>점</span></div>' +
+        '<div class="rw-sub">성공 ' + r.passes + ' · 재작업 ' + r.reworks + '</div>' +
+        '<div class="rw-recent">' + (recent.length ? recent.map(function (e) { return '<span class="ev-chip ' + (e.delta > 0 ? 'pos' : 'neg') + '">' + (e.delta > 0 ? '+' : '') + e.delta + '</span>'; }).join('') : '<span class="rw-none">아직 평가 없음</span>') + '</div>' +
+        '</div>';
+    }).join('');
+    var logHTML = logs.slice(0, 40).map(function (e) {
+      return '<div class="rw-log"><span class="time">' + fmtTime(e.ts) + '</span><b>' + WHO[e.bot].name + '</b>' +
+        '<span class="ev-chip ' + (e.delta > 0 ? 'pos' : 'neg') + '">' + (e.delta > 0 ? '+' : '') + e.delta + ' ' + esc(e.label) + '</span>' +
+        (e.note ? '<span class="rw-note">' + esc(e.note) + '</span>' : '') + '</div>';
+    }).join('') || '<div class="rw-none">아직 득실점 기록이 없어요. 보고 메시지 아래 평가 버튼을 눌러 보세요.</div>';
+    body.innerHTML =
+      '<div class="rw-grid">' + cards + '</div>' +
+      '<div class="rw-sec-head"><b>직접 가감점</b><button class="t-btn primary" type="button" data-open-manual="1">+/- 점수 넣기</button></div>' +
+      '<div class="rw-sec-head"><b>최근 득실점 로그</b><span class="rw-none">최근 ' + Math.min(logs.length, 40) + '건</span></div>' +
+      '<div class="rw-logs scroll">' + logHTML + '</div>' +
+      '<div class="rw-tip">평가 규칙(PDCA C Check): +15 1트 통과 · +10 정본 준수 · +5 빠른 보고 · -10 맥락 누락 · -15 지시 이탈. 점수는 보고마다 바로 반영되고, 다음 API 호출·복사 프롬프트 상단에 자동 주입돼요.</div>';
+  }
+  function openRewards() {
+    renderRewards();
+    $('#rewardDlg').showModal();
+  }
+  function renderQuickRewards() {
+    $('#rmQuick').innerHTML = REWARD_PRESETS.map(function (p) {
+      return '<button type="button" class="ev-btn ' + (p.delta > 0 ? 'pos' : 'neg') + '" data-rmq="' + p.delta + '" data-lbl="' + esc(p.label) + '">' + (p.delta > 0 ? '+' : '') + p.delta + ' ' + esc(p.label) + '</button>';
+    }).join('');
+  }
+  function openManualReward(msgId) {
+    manualMsgId = msgId || ''; rmLabel = '';
+    reopenRewards = $('#rewardDlg').open;
+    if (reopenRewards) $('#rewardDlg').close();
+    var bot = 'claude';
+    var optHtml = BOTS.map(function (b) { return '<option value="' + b + '">' + WHO[b].name + ' · ' + WHO[b].tag + ' (' + BOT_DUTY[b] + ')</option>'; }).join('');
+    $('#rmBot').innerHTML = optHtml;
+    if (msgId) {
+      var m = msgById(msgId);
+      if (m && BOTS.indexOf(m.role) >= 0) bot = m.role;
+      $('#rewardManualSub').textContent = (m && WHO[m.role] ? WHO[m.role].name : '') + ' 보고에 직접 가감점을 매겨요.';
+    } else {
+      $('#rewardManualSub').textContent = '봇과 점수를 정해 바로 반영해요.';
+    }
+    $('#rmBot').value = bot;
+    $('#rmDelta').value = ''; $('#rmReason').value = '';
+    renderQuickRewards();
+    $('#rewardManualDlg').showModal();
+    setTimeout(function () { try { $('#rmDelta').focus(); } catch (e) {} }, 40);
+  }
+
+  /* ---------------- context dialog ---------------- */
+  function openContext() {
+    var ta = $('#ctxText'); if (!ta) return;
+    ta.value = context.text || '';
+    renderContextStatus();
+    $('#ctxDlg').showModal();
+  }
+  function saveContextFromEditor() {
+    var txt = $('#ctxText').value;
+    if (!String(txt).trim()) { toast('맥락 내용을 입력해 주세요.'); return; }
+    context.text = txt;
+    context.custom = true;
+    if (!context.filename || context.filename === 'CONTEXT.md') context.filename = 'CONTEXT.md';
+    context.updatedAt = Date.now();
+    saveContextLS();
+    renderContextStatus();
+    toast('CONTEXT.md 맥락을 저장했어요. 다음 프롬프트부터 자동 주입돼요.');
   }
 
   /* ---------------- export ---------------- */
   function exportJSON() {
     var payload = {
-      app: 'Bridge', version: 1, exportedAt: new Date().toISOString(),
+      app: 'Bridge', version: 2, exportedAt: new Date().toISOString(),
       rooms: state.rooms,
       messages: state.messages.map(function (m) {
-        return { id: m.id, ts: m.ts, room: m.room, role: m.role, target: m.target || '', bridgeRole: m.bridgeRole || '', text: m.text || '', model: m.model || '', prompt: m.prompt || '', sources: m.sources || [] };
-      })
+        return {
+          id: m.id, ts: m.ts, room: m.room, role: m.role, target: m.target || '', bridgeRole: m.bridgeRole || '',
+          stage: m.stage || '', stackId: m.stackId || '', taskId: m.taskId || '', nextOrder: m.nextOrder || '', used: !!m.used,
+          text: m.text || '', model: m.model || '', prompt: m.prompt || '', sources: m.sources || []
+        };
+      }),
+      stacks: state.stacks || [],
+      rewards: state.rewards || defaultRewards(),
+      contextInfo: { filename: context.filename, updatedAt: context.updatedAt, custom: context.custom }
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
@@ -1617,15 +2937,26 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     toast('JSON 파일로 저장했어요. (API 키는 포함되지 않아요)');
   }
   function exportMarkdown() {
-    var out = ['# Bridge · 작업 관제실', '', '내보낸 시각: ' + new Date().toLocaleString('ko-KR'), ''];
+    var out = ['# Bridge · PDCA 수직 파이프라인 보고', '', '내보낸 시각: ' + new Date().toLocaleString('ko-KR'), ''];
+    out.push('## 리워드 스코어보드', '');
+    BOTS.forEach(function (b) {
+      var r = state.rewards[b], g = gradeOf(r.score);
+      out.push('- ' + WHO[b].name + ' (' + WHO[b].tag + '): ' + r.score + '점 · ' + g.g + ' · 성공 ' + r.passes + ' · 재작업 ' + r.reworks);
+    });
+    out.push('');
     state.rooms.forEach(function (r) {
       var list = state.messages.filter(function (m) { return m.room === r.id && (m.text || m.prompt); });
       if (!list.length) return;
       out.push('## ' + r.name, '');
       list.forEach(function (m) {
         var who = m.role === 'user' ? '규연' : m.role === 'note' ? '메모' : (WHO[m.role] ? WHO[m.role].name : '프롬프트');
-        out.push('### ' + who + ' · ' + new Date(m.ts).toLocaleString('ko-KR'));
-        out.push('', m.text || ('(' + who + '에게 보낸 프롬프트)\n\n' + m.prompt), '');
+        var st = m.stage && STAGE_META[m.stage] ? '[' + STAGE_META[m.stage].pdca + ' ' + STAGE_META[m.stage].ko + '] ' : '';
+        out.push('### ' + st + who + ' · ' + new Date(m.ts).toLocaleString('ko-KR'));
+        if (m.role === 'bridge') {
+          out.push('', '(' + who + '에게 보낸 프롬프트)', '', bridgePromptOf(m), '');
+        } else {
+          out.push('', m.text || '', '');
+        }
       });
     });
     copyText(out.join('\n')).then(function (ok) {
@@ -1676,10 +3007,41 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     if (!confirm('"' + r.name + '" 방과 안의 대화 ' + n + '개를 지울까요?\n되돌릴 수 없어요.')) return;
     state.rooms = state.rooms.filter(function (x) { return x.id !== r.id; });
     state.messages = state.messages.filter(function (m) { return m.room !== r.id; });
+    state.stacks = (state.stacks || []).filter(function (st) { return st.room !== r.id; });
     if (state.activeRoom === r.id) state.activeRoom = 'all';
     saveState(); renderRooms(); renderTimeline();
     $('#roomDlg').close();
     toast('방을 지웠어요.');
+  }
+
+  function saveBridge(id) {
+    var m = msgById(id);
+    if (!m) return;
+    var br = (WHO[m.bridgeRole] && m.bridgeRole !== 'user') ? m.bridgeRole : 'claude';
+    var who = WHO[br].name;
+    var ta = document.getElementById('ta-' + id);
+    var text = (ta ? ta.value : (bridgeDraft[id] || '')).trim();
+    if (!text) { toast(who + (m.stage === 'breakdown' ? ' 분석' : ' 보고') + '를 먼저 붙여넣어 주세요.'); return; }
+    m.saved = true;
+    delete bridgeDraft[id];
+
+    if (m.stage === 'breakdown' && m.orderMsgId) {
+      var order = msgById(m.orderMsgId) || { id: m.orderMsgId, text: m.headOrderText || '' };
+      var parsed = parseBreakdown(text);
+      saveState();
+      createStackFromParsed(order, m.room, parsed, { model: '붙여넣음', raw: text });
+      toast('헤드 분석을 저장하고 태스크를 발행했어요.');
+      return;
+    }
+
+    var rep = addMessage({ room: m.room, role: br, stage: 'report', text: text, target: br, stackId: m.stackId || '', taskId: m.taskId || '' });
+    if (m.stackId && m.taskId) {
+      var st = stackById(m.stackId);
+      var tk = st && taskById(st, m.taskId);
+      if (tk) { tk.status = 'reported'; tk.reportMsgId = rep.id; saveState(); }
+    }
+    renderTimeline();
+    toast(who + ' 보고를 같은 방에 저장했어요.');
   }
 
   /* ---------------- events ---------------- */
@@ -1703,9 +3065,17 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     $('#scrim').addEventListener('click', closeDrawer);
     $('#openSettings').addEventListener('click', function () { closeDrawer(); openSettings(); });
     $('#settingsBtn').addEventListener('click', openSettings);
+    $('#openCtx').addEventListener('click', function () { closeDrawer(); openContext(); });
+    $('#ctxBtn').addEventListener('click', openContext);
+    $('#openCtxFromSettings').addEventListener('click', openContext);
+    $('#openRewards').addEventListener('click', function () { closeDrawer(); openRewards(); });
     $('#themeBtn').addEventListener('click', function () {
       settings.theme = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
       saveSettings(); applyTheme();
+    });
+
+    $('#scoreboard').addEventListener('click', function (e) {
+      if (e.target.closest('.sb-chip')) openRewards();
     });
 
     $('#targets').addEventListener('click', function (e) {
@@ -1735,17 +3105,18 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       var cp = e.target.closest('[data-copy]');
       if (cp) {
         var id = cp.getAttribute('data-copy');
-        var m = state.messages.filter(function (x) { return x.id === id; })[0];
+        var m = msgById(id);
         if (m) copyText(m.text || m.prompt || '').then(function (ok) { toast(ok ? '복사했어요.' : '복사하지 못했어요.'); });
         return;
       }
       var cb = e.target.closest('[data-copy-bridge]');
       if (cb) {
         var bid = cb.getAttribute('data-copy-bridge');
-        var bm = state.messages.filter(function (x) { return x.id === bid; })[0];
+        var bm = msgById(bid);
         if (bm) {
-          var bnm = WHO[BRIDGE_APPS[bm.bridgeRole] ? bm.bridgeRole : 'openai'].name;
-          copyText(bm.prompt).then(function (ok) { toast(ok ? bnm + '에게 보낼 프롬프트를 복사했어요.' : '복사하지 못했어요.'); });
+          var brRole = (WHO[bm.bridgeRole] && bm.bridgeRole !== 'user') ? bm.bridgeRole : 'openai';
+          var bnm = WHO[brRole].name;
+          copyText(bridgePromptOf(bm)).then(function (ok) { toast(ok ? bnm + '에게 보낼 프롬프트를 복사했어요. (리워드·CONTEXT.md 포함)' : '복사하지 못했어요.'); });
         }
         return;
       }
@@ -1753,8 +3124,8 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       if (sv) { saveBridge(sv.getAttribute('data-save')); return; }
       var op = e.target.closest('[data-open]');
       if (op) {
-        var om = state.messages.filter(function (x) { return x.id === op.getAttribute('data-open'); })[0];
-        if (om) { om.saved = false; saveState(); renderTimeline(true); }
+        var om = msgById(op.getAttribute('data-open'));
+        if (om) { om.saved = false; saveState(); renderTimeline(true); var el = document.querySelector('#timeline [data-id="' + om.id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         return;
       }
       var act = e.target.closest('[data-act]');
@@ -1762,6 +3133,28 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
         if (act.getAttribute('data-act') === 'settings') openSettings();
         return;
       }
+      var rw = e.target.closest('[data-reward]');
+      if (rw) { applyPresetReward(rw.getAttribute('data-reward'), Number(rw.getAttribute('data-delta')), rw.getAttribute('data-label')); return; }
+      var rwc = e.target.closest('[data-reward-custom]');
+      if (rwc) { openManualReward(rwc.getAttribute('data-reward-custom')); return; }
+      var ct = e.target.closest('[data-copy-task]');
+      if (ct) { copyTaskPrompt(ct.getAttribute('data-copy-task'), ct.getAttribute('data-task')); return; }
+      var rt = e.target.closest('[data-run-task]');
+      if (rt) { runTaskNow(rt.getAttribute('data-run-task'), rt.getAttribute('data-task')); return; }
+      var sn = e.target.closest('[data-stack-next]');
+      if (sn) { createNextStack(sn.getAttribute('data-stack-next')); return; }
+      var stn = e.target.closest('[data-start-next]');
+      if (stn) { startNextStack(stn.getAttribute('data-start-next')); return; }
+      var ac = e.target.closest('[data-act-context]');
+      if (ac) { actToContext(ac.getAttribute('data-act-context')); return; }
+      var aan = e.target.closest('[data-act-and-next]');
+      if (aan) { actAndNext(aan.getAttribute('data-act-and-next')); return; }
+      var rh = e.target.closest('[data-rerun-head]');
+      if (rh) { rerunHead(rh.getAttribute('data-rerun-head')); return; }
+      var jp = e.target.closest('[data-jump]');
+      if (jp) { var jel = document.querySelector('#timeline [data-id="' + jp.getAttribute('data-jump') + '"]'); if (jel && jel.scrollIntoView) jel.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      var oc = e.target.closest('[data-open-ctx]');
+      if (oc) { openContext(); return; }
     });
 
     $('#timeline').addEventListener('input', function (e) {
@@ -1769,12 +3162,11 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       if (ta) bridgeDraft[ta.getAttribute('data-draft')] = ta.value;
     });
 
+    var settingsSaved = false;
     $('#settingsDlg').addEventListener('close', function () {
-      // closing without save discards the preview and anything typed
       if (!settingsSaved) { settings = loadSettings(); dlgTheme = settings.theme || 'auto'; applyTheme(); syncIdle(); }
       settingsSaved = false;
     });
-    var settingsSaved = false;
     $('#settingsForm').addEventListener('submit', function () {
       readSettingsForm();
       settingsSaved = true;
@@ -1783,8 +3175,8 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     $('#exportJson').addEventListener('click', exportJSON);
     $('#exportMd').addEventListener('click', exportMarkdown);
     $('#wipe').addEventListener('click', function () {
-      if (!confirm('이 기기의 모든 방과 대화를 지울까요?\nAPI 키와 설정은 그대로 남아요.')) return;
-      state = { rooms: DEFAULT_ROOMS.map(function (r) { return Object.assign({}, r); }), messages: [], activeRoom: 'all' };
+      if (!confirm('이 기기의 모든 방·대화·스택·리워드를 지울까요?\nAPI 키와 설정은 그대로 남아요.')) return;
+      state = freshState();
       saveState(); renderRooms(); renderTimeline();
       $('#settingsDlg').close();
       toast('모든 대화를 지웠어요.');
@@ -1818,6 +3210,71 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
       sheetPull();
     });
 
+    /* rewards dialog */
+    $('#rewardBody').addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-manual]')) openManualReward('');
+    });
+    $('#rewardReset').addEventListener('click', function () {
+      if (!confirm('모든 봇의 리워드 점수와 로그를 초기 상태(100점 · B)로 되돌릴까요?')) return;
+      state.rewards = defaultRewards();
+      saveState(); renderRewards(); renderTimeline(true);
+      toast('리워드 기록을 초기화했어요.');
+    });
+    $('#rmQuick').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-rmq]');
+      if (!b) return;
+      $('#rmDelta').value = b.getAttribute('data-rmq');
+      rmLabel = b.getAttribute('data-lbl');
+      $('#rmReason').value = rmLabel;
+    });
+    $('#rewardManualForm').addEventListener('submit', function (e) {
+      var bot = $('#rmBot').value;
+      var delta = parseInt($('#rmDelta').value, 10);
+      if (!delta || isNaN(delta)) { e.preventDefault(); toast('가감점을 숫자로 입력해 주세요.'); return; }
+      if (BOTS.indexOf(bot) < 0) { e.preventDefault(); return; }
+      var reason = $('#rmReason').value.trim() || rmLabel || (delta > 0 ? '수동 가점' : '수동 감점');
+      addReward(bot, delta, reason, manualMsgId);
+      var r = state.rewards[bot], g = gradeOf(r.score);
+      renderTimeline(true);
+      toast(WHO[bot].name + ' ' + (delta > 0 ? '+' : '') + delta + ' → ' + r.score + '점 (' + g.g + ')');
+    });
+    $('#rewardManualDlg').addEventListener('close', function () {
+      if (reopenRewards) { reopenRewards = false; openRewards(); }
+    });
+
+    /* context dialog */
+    $('#ctxForm').addEventListener('submit', function () {
+      saveContextFromEditor();
+    });
+    $('#ctxReset').addEventListener('click', async function () {
+      var ok = await fetchDefaultContext(true);
+      if (ok && $('#ctxDlg').open) { $('#ctxText').value = context.text || ''; }
+      renderContextStatus();
+    });
+    $('#ctxFile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        var txt = String(fr.result || '').trim();
+        if (!txt) { toast('빈 파일이에요.'); return; }
+        context.text = txt;
+        context.filename = f.name || 'CONTEXT.md';
+        context.custom = true;
+        context.updatedAt = Date.now();
+        saveContextLS();
+        if ($('#ctxDlg').open) $('#ctxText').value = txt;
+        renderContextStatus();
+        toast(f.name + ' 맥락을 불러와 저장했어요.');
+      };
+      fr.readAsText(f);
+      e.target.value = '';
+    });
+    $('#ctxCopy').addEventListener('click', function () {
+      var txt = $('#ctxText') ? $('#ctxText').value : (context.text || '');
+      copyText(txt).then(function (ok) { toast(ok ? 'CONTEXT.md 내용을 복사했어요.' : '복사하지 못했어요.'); });
+    });
+
     $('#roomForm').addEventListener('submit', function (e) {
       if (!submitRoom()) e.preventDefault();
     });
@@ -1846,36 +3303,25 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     }
   }
 
-  function saveBridge(id) {
-    var m = state.messages.filter(function (x) { return x.id === id; })[0];
-    if (!m) return;
-    var br = BRIDGE_APPS[m.bridgeRole] ? m.bridgeRole : 'openai';
-    var who = WHO[br].name;
-    var ta = document.getElementById('ta-' + id);
-    var text = (ta ? ta.value : (bridgeDraft[id] || '')).trim();
-    if (!text) { toast(who + ' 답변을 먼저 붙여넣어 주세요.'); return; }
-    m.saved = true;
-    state.messages.push({ id: uid(), ts: Date.now(), room: m.room, role: br, text: text, target: br });
-    saveState(); pushSheet(state.messages[state.messages.length - 1]);
-    delete bridgeDraft[id];
-    renderTimeline();
-    toast(who + ' 답변을 같은 방에 저장했어요.');
-  }
-
   /* ---------------- boot ---------------- */
+  loadContextLS();
   applyTheme();
   renderRooms();
   renderTargets();
+  renderContextStatus();
   renderTimeline();
   bind();
-  if (!settings.anthropicKey && !settings.openaiKey) syncIdle();
-  else syncIdle();
+  syncIdle();
+  fetchDefaultContext(false);
 
   window.Bridge = {
-    version: 1,
+    version: 2,
     getState: function () { return state; },
     getSettings: function () { return settings; },
-    _md: md
+    getContext: function () { return context; },
+    _md: md,
+    _parseBreakdown: parseBreakdown,
+    _pdca: pdcaFor
   };
 })();
 </script>
