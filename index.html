@@ -809,9 +809,10 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
         </div>
         <div class="field">
           <label for="claudeModel">모델</label>
-          <input class="inp" id="claudeModel" list="claudeModels" spellcheck="false" placeholder="claude-sonnet-5-5">
+          <input class="inp" id="claudeModel" list="claudeModels" spellcheck="false" placeholder="claude-sonnet-5-6">
           <datalist id="claudeModels">
-            <option value="claude-sonnet-5-5">Claude Sonnet 5.5 · 균형</option>
+            <option value="claude-sonnet-5-6">Claude Sonnet 5.6 · 균형</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
             <option value="claude-opus-5-5">Claude Opus 5.5 · 고성능</option>
             <option value="claude-haiku-5-5">Claude Haiku 5.5 · 빠름</option>
             <option value="claude-sonnet-5">Claude Sonnet 5</option>
@@ -1057,7 +1058,7 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
 
   var DEFAULT_SET = {
     anthropicKey: '', openaiKey: '',
-    claudeModel: 'claude-sonnet-5-5', openaiModel: 'gpt-6.2-sol',
+    claudeModel: 'claude-sonnet-5-6', openaiModel: 'gpt-6.2-sol',
     ctxCount: 12, sheetUrl: '', sheetKey: '', theme: 'auto', webSearch: true
   };
 
@@ -1317,6 +1318,12 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
   function loadSettings() {
     var s = {};
     try { s = JSON.parse(localStorage.getItem(LS_SET) || '{}') || {}; } catch (e) {}
+    /* 옛 기본 모델로 저장된 설정을 새 기본 모델로 한 번만 전환 (이후 5.5를 직접 고르면 유지) */
+    if (!s.sonnet56Migrated) {
+      if (String(s.claudeModel || '').trim() === 'claude-sonnet-5-5') s.claudeModel = DEFAULT_SET.claudeModel;
+      s.sonnet56Migrated = true;
+      try { localStorage.setItem(LS_SET, JSON.stringify(s)); } catch (e) {}
+    }
     return Object.assign({}, DEFAULT_SET, s);
   }
   function saveState() {
@@ -2175,19 +2182,34 @@ html[data-mode="dark"] .toast{background:rgba(70,190,195,.94);color:#062a30}
     };
   }
 
+  /* 안전 분류기가 거절하면 서버가 권장 모델로 다시 답하게 하는 fallbacks 지원 모델 (Haiku 5.5·Sonnet 5 이하는 미지원) */
+  var CLAUDE_FALLBACK_MODELS = ['claude-sonnet-5-6', 'claude-sonnet-5-5', 'claude-opus-5-6', 'claude-opus-5-5', 'claude-opus-5', 'claude-fable-5-2', 'claude-fable-5-1'];
+  /* 생각(thinking)이 항상 켜져 있고 effort로 조절하는 모델 */
+  var CLAUDE_EFFORT = { 'claude-sonnet-5-6': 'medium', 'claude-opus-5-6': 'medium' };
+
   async function antMessages(body) {
-    return postJSON('https://api.anthropic.com/v1/messages', {
+    var headers = {
       'content-type': 'application/json',
       'x-api-key': settings.anthropicKey.trim(),
       'anthropic-version': '2023-06-01',
       'anthropic-dangerous-direct-browser-access': 'true'
-    }, body, 'claude');
+    };
+    if (body.fallbacks) headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+    var data = await postJSON('https://api.anthropic.com/v1/messages', headers, body, 'claude');
+    if (data.stop_reason === 'refusal') {
+      var cat = data.stop_details && data.stop_details.category;
+      throw new Error('이음(Anthropic)의 안전 분류기가 이 요청의 답변을 중단했어요' + (cat ? ' (' + cat + ')' : '') + '. 지시를 바꿔 다시 보내 주세요.');
+    }
+    return data;
   }
 
   async function callClaudeRaw(system, userText, wantSearch) {
     var model = (settings.claudeModel || DEFAULT_SET.claudeModel).trim();
     var want = wantSearch !== false && searchEnabled();
-    var body = { model: model, max_tokens: 4096, system: system, messages: [{ role: 'user', content: userText }] };
+    /* max_tokens에는 화면에 안 보이는 생각 토큰도 포함돼요 */
+    var body = { model: model, max_tokens: 16000, system: system, messages: [{ role: 'user', content: userText }] };
+    if (CLAUDE_EFFORT[model]) body.output_config = { effort: CLAUDE_EFFORT[model] };
+    if (CLAUDE_FALLBACK_MODELS.indexOf(model) >= 0) body.fallbacks = 'default';
     if (want) body.tools = [CLAUDE_SEARCH_TOOL];
     var skipped = false, data;
     try {
